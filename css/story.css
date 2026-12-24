@@ -1,0 +1,110 @@
+/* 하회 이야기 페이지 */
+
+.shero { position: relative; min-height: max(640px, 100svh); display: flex; align-items: flex-end; color: #fff; background: #3c4a46; overflow: hidden; }
+.shero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; }
+.shero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 20, 24, .86) 0, rgba(10, 20, 24, .38) 46%, rgba(10, 20, 24, .06) 74%), linear-gradient(to bottom, rgba(10, 20, 24, .46), rgba(10, 20, 24, 0) 22%); }
+.shero__in { position: relative; z-index: 1; width: 100%; padding: 140px var(--pad) clamp(48px, 7vw, 96px); }
+.shero h1 { line-height: 1.24; letter-spacing: -.055em; }
+.shero h1 span { display: block; }
+/* 숨죽인 소리는 작고 가늘게, 종소리는 크고 굵게 */
+.shero h1 .low { font-size: clamp(1.7rem, 4vw, 3.3rem); font-weight: 300; letter-spacing: -.04em; }
+.shero h1 .loud { font-size: clamp(2.9rem, 8.6vw, 7.3rem); font-weight: 700; }
+
+.story { position: relative; overflow: hidden; }
+.river { position: absolute; left: 0; top: 0; width: 100%; pointer-events: none; z-index: 0; overflow: visible; }
+.river path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.river__bed { stroke: #dfe5e2; stroke-width: 26; }
+.river__water { stroke: var(--river); stroke-width: 26; }
+.river__glint { stroke: rgba(255, 255, 255, .34); stroke-width: 2; stroke-dasharray: 46 90; }
+
+.prolog { position: relative; z-index: 1; padding-block: clamp(84px, 10vw, 150px) clamp(150px, 15vw, 210px); }
+.prolog p { width: min(100%, 27em); margin-inline: auto; padding: .4em 0; font-family: var(--serif); font-weight: 500; font-size: clamp(1.15rem, 1.9vw, 1.5rem); line-height: 1.95; letter-spacing: -.035em; background: var(--wall); box-shadow: 0 0 34px 34px var(--wall); }
+
+/* 디딤돌: 강을 건너는 자리마다 연도 */
+.stone { position: relative; z-index: 2; width: max-content; min-width: 176px; margin: 0 auto; padding: 1rem 2.5rem 1.1rem; text-align: center; font-family: var(--serif); font-weight: 700; font-size: 1.95rem; letter-spacing: -.045em; line-height: 1.2; background: var(--stone); border-radius: 51% 49% 46% 54% / 62% 58% 42% 38%; box-shadow: inset 0 -7px 0 rgba(20, 36, 44, .1), 0 0 0 9px var(--wall); }
+.stone small { display: block; font-family: var(--sans); font-size: .86rem; font-weight: 600; letter-spacing: -.01em; color: var(--ash); margin-top: 2px; }
+
+.ch { position: relative; z-index: 1; padding-block: clamp(96px, 10vw, 150px) clamp(130px, 13vw, 200px); }
+.ch__g { width: min(100% - 2 * max(var(--pad), 7.4vw), 1180px); margin-inline: auto; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2vw, 32px); row-gap: clamp(36px, 4.4vw, 68px); align-items: center; }
+.ch h2 { margin-bottom: 1.2rem; }
+.ch p + p { margin-top: 1rem; }
+.src { margin-top: 1.4rem !important; font-size: .84rem; line-height: 1.6; color: var(--ash); }
+.a5 { grid-column: 1 / span 5; } .a6 { grid-column: 1 / span 6; } .a7 { grid-column: 1 / span 7; } .a8 { grid-column: 1 / span 8; }
+.z4 { grid-column: 9 / span 4; } .z5 { grid-column: 8 / span 5; } .z6 { grid-column: 7 / span 6; } .z7 { grid-column: 6 / span 7; } .z8 { grid-column: 5 / span 8; }
+.full { grid-column: 1 / -1; }
+.top0 { align-self: start; }
+.ch figure img { width: 100%; border-radius: 4px; }
+.ink img { border-radius: 0 !important; }
+
+/* 말씀: 이야기가 흐를수록 소리가 커진다 */
+.voice { font-family: var(--serif); letter-spacing: -.04em; line-height: 1.7; }
+.voice cite { display: block; margin-top: .9em; font: 400 .92rem/1.6 var(--sans); letter-spacing: -.01em; color: var(--ash); }
+.v1 { font-weight: 300; font-size: 1.12rem; line-height: 2.05; color: #41535b; margin-block: 1.7rem; }
+.v2 { font-weight: 400; font-size: clamp(1.32rem, 2vw, 1.62rem); }
+.v3 { font-weight: 500; font-size: clamp(1.55rem, 3vw, 2.35rem); line-height: 1.55; }
+.v4 { font-weight: 600; font-size: clamp(1.8rem, 4vw, 3.15rem); line-height: 1.45; letter-spacing: -.05em; }
+.v5 { font-weight: 700; font-size: clamp(2.1rem, 5.7vw, 5.1rem); line-height: 1.32; letter-spacing: -.06em; }
+
+/* 가마가 지나가는 길 */
+.gama { position: relative; z-index: 1; width: min(100% - 2 * max(var(--pad), 7.4vw), 1280px); margin: clamp(20px, 3vw, 44px) auto 0; }
+.gama__m { width: min(58%, 690px); will-change: transform; }
+.gama__m img { width: 100%; }
+
+/* 1950 */
+.war { background: var(--tile); color: #fff; z-index: 2; padding-block: clamp(110px, 13vw, 190px); }
+.war .war__in { width: min(100% - 2 * max(var(--pad), 7.4vw), 41em); margin-inline: auto; }
+.war h2 { font-size: clamp(2rem, 4.6vw, 3.5rem); margin-bottom: 1.6rem; }
+.war p { font-family: var(--serif); font-weight: 400; font-size: 1.2rem; line-height: 2.05; letter-spacing: -.03em; }
+.war .src { font-family: var(--sans); font-size: .84rem; line-height: 1.6; letter-spacing: -.01em; color: rgba(255, 255, 255, .72); }
+
+/* 앨범: 옆으로 넘기기 */
+.album { grid-column: 1 / -1; margin-inline: calc(-1 * max(var(--pad), 7.4vw)); min-width: 0; }
+.album__in { display: flex; gap: clamp(14px, 1.6vw, 24px); overflow-x: auto; scroll-snap-type: x proximity; padding: 6px max(var(--pad), 7.4vw) 22px; scrollbar-width: thin; scrollbar-color: var(--river) #d5dad6; }
+.album figure { flex: 0 0 auto; width: min(78vw, 500px); scroll-snap-align: center; }
+.album img { width: 100%; height: min(54vw, 346px); object-fit: cover; }
+.album .tall { width: min(48vw, 260px); }
+.album__nav { display: flex; gap: 10px; padding-inline: max(var(--pad), 7.4vw); }
+.album__nav button { min-height: 48px; padding: 0 1.3rem; font-weight: 600; border-radius: 6px; box-shadow: inset 0 0 0 1.5px currentColor; }
+.album__nav button:hover { background: var(--tile); color: #fff; }
+
+/* 오늘의 종 */
+.dawn { position: relative; z-index: 2; color: #fff; background: #14100c; overflow: hidden; }
+.dawn img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.dawn::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(14, 14, 13, .94) 0, rgba(14, 14, 13, .66) 48%, rgba(14, 14, 13, .1) 84%); }
+.dawn__in { position: relative; z-index: 1; width: min(100% - 2 * max(var(--pad), 7.4vw), 1180px); min-height: max(760px, 118vh); margin-inline: auto; padding-block: 160px clamp(70px, 9vw, 130px); display: flex; flex-direction: column; justify-content: flex-end; }
+.dawn .voice cite { color: rgba(255, 255, 255, .82); font-size: 1rem; }
+.dawn__p { margin-bottom: 1.8rem; font-size: 1.12rem; max-width: 30em; }
+
+.today { padding-bottom: clamp(100px, 11vw, 160px); }
+.end { position: relative; color: #fff; background: #4b6a86; }
+.end img { width: 100%; height: min(112vh, 1000px); min-height: 720px; object-fit: cover; object-position: 46% 60%; }
+.end::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 20, 24, .88) 0, rgba(10, 20, 24, .5) 40%, rgba(10, 20, 24, 0) 76%); }
+.end__in { position: absolute; z-index: 1; inset: auto 0 0; padding-bottom: clamp(52px, 6.6vw, 96px); }
+.end .voice cite { color: rgba(255, 255, 255, .84); }
+.end .btns { margin-top: 2rem; }
+
+.refs { font-size: .95rem; }
+.refs h2 { font-size: 1.6rem; margin-bottom: 1.4rem; }
+.refs li { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: .3rem 2rem; padding: .95rem 0; border-top: 1px solid var(--line); }
+.refs b { font-weight: 600; }
+.refs span { color: var(--ash); }
+
+@media (max-width: 860px) {
+  .river__bed, .river__water { stroke-width: 14; }
+  .river__glint { stroke-width: 1.4; }
+  .shero h1 .loud { font-size: clamp(2.7rem, 13.2vw, 4.6rem); }
+  .ch__g, .gama, .dawn__in, .war .war__in { width: calc(100% - 2 * 26px); }
+  .a5, .a6, .a7, .a8, .z4, .z5, .z6, .z7, .z8 { grid-column: 1 / -1; }
+  .ch__g > figure:first-child { order: 2; }
+  .ch__g > figure.keep { order: 0; }
+  .stone { min-width: 148px; padding: .8rem 2rem .9rem; font-size: 1.6rem; box-shadow: inset 0 -6px 0 rgba(20, 36, 44, .1), 0 0 0 7px var(--wall); }
+  .prolog p { padding-inline: 6px; }
+  .gama__m { width: 88%; }
+  .album { margin-inline: -26px; }
+  .album__in, .album__nav { padding-inline: 26px; }
+  .album img { height: 56vw; }
+  .album .tall { width: 42vw; }
+  .refs li { grid-template-columns: minmax(0, 1fr); }
+  .end img { object-position: 47% 60%; }
+}
+@media (prefers-reduced-motion: reduce) { .gama__m { margin-inline: auto; } }
