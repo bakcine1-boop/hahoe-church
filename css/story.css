@@ -60,7 +60,7 @@
 .gama__cap { position: relative; z-index: 1; width: min(100% - 2 * max(var(--pad), 7.4vw), 1180px); margin: 1.2rem auto 0; font-size: var(--t1); color: var(--ash); text-align: right; }
 
 /* 1950 */
-.war { background: var(--tile); color: #fff; z-index: 2; padding-block: clamp(110px, 13vw, 190px); }
+.war { position: relative; z-index: 2; background: var(--tile); color: #fff; padding-block: clamp(110px, 13vw, 190px); }
 .war .war__in { width: min(100% - 2 * max(var(--pad), 7.4vw), 41em); margin-inline: auto; }
 .war h2 { font-size: var(--t7); margin-bottom: 1.6rem; }
 .war p { font-family: var(--serif); font-weight: 400; font-size: var(--t3); line-height: 2; letter-spacing: var(--ls3); }
@@ -96,7 +96,7 @@ html:has(.years) { scroll-padding-top: calc(var(--head) + 52px + 30px); }
 .war + .mid { margin-top: clamp(110px, 12vw, 170px); }
 .mid dl { border-top: 2px solid var(--tile); background: var(--wall); }
 .mid dl div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1.5rem; align-items: baseline; padding: 1.15rem 0; border-bottom: 1px solid var(--line); }
-.mid dt { font-family: var(--serif); font-weight: 600; font-size: var(--t4); letter-spacing: var(--ls2); }
+.mid dt { font-family: var(--serif); font-weight: 600; font-size: var(--t4); letter-spacing: var(--ls4); }
 .mid dd span:not(.ck) { display: block; font-size: var(--t1); line-height: 1.6; color: var(--ash); }
 .album__nav button { min-height: 48px; padding: 0 1.3rem; font-weight: 600; border-radius: 6px; box-shadow: inset 0 0 0 1.5px currentColor; }
 .album__nav button:hover { background: var(--tile); color: #fff; }

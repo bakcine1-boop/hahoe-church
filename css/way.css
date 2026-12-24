@@ -41,6 +41,7 @@
 .way__line { position: absolute; left: calc(100% / 14); right: calc(100% / 14); top: 11px; height: 3px; background: rgba(255, 255, 255, .42); }
 .way__line i { display: block; height: 100%; background: var(--rice); transform: scaleX(0); transform-origin: 0 50%; }
 .way.is-explore .way__nav { opacity: 0; visibility: hidden; }
+.way__at { display: none; }
 .way__hint, .way__stat { position: absolute; font-size: var(--t1); line-height: 1.55; font-weight: 600; background: rgba(10, 20, 24, .74); border-radius: 6px; padding: .6rem .95rem; }
 .way__hint { left: var(--side); bottom: calc(var(--low) + var(--foot) + 56px + 14px); max-width: min(34em, 100% - 2 * var(--pad)); }
 .way__stat { right: var(--side); top: calc(var(--head) + 14px); max-width: min(24em, 100% - 2 * var(--pad)); }
@@ -57,7 +58,7 @@
 .way__note { margin-top: 1.4rem; font-size: var(--t1); line-height: 1.75; color: var(--ash); max-width: 42em; }
 .way__tips { background: #e9ebe6; }
 .way__tips dl { display: grid; gap: 1.9rem; }
-.way__tips dt { font-family: var(--serif); font-weight: 600; font-size: var(--t4); letter-spacing: var(--ls2); line-height: 1.4; }
+.way__tips dt { font-family: var(--serif); font-weight: 600; font-size: var(--t4); letter-spacing: var(--ls4); line-height: 1.4; }
 .way__tips dd { margin-top: .4rem; max-width: 36em; }
 .way__src { padding-block: 26px; font-size: var(--t1); line-height: 1.75; color: var(--ash); background: #e9ebe6; }
 .way__src li { display: inline; }
@@ -68,7 +69,17 @@
   .js .way:not(.is-still) { height: 480vh; }
   .way__cap .way__quick { display: grid; grid-template-columns: 1fr 1fr; }
   .way__quick > * { justify-content: center; }
-  .way__shade { background: linear-gradient(to top, rgba(10, 20, 24, .9) 0, rgba(10, 20, 24, .68) 26%, rgba(10, 20, 24, .4) 44%, rgba(10, 20, 24, 0) 60%); }
+  .way__shade { background: linear-gradient(to top, rgba(10, 20, 24, .9) 0, rgba(10, 20, 24, .5) 26%, rgba(10, 20, 24, 0) 48%); }
+  /* 글이 어디서 시작하든 그늘이 제목 위까지 따라 올라간다 */
+  .way__cap::before { content: ''; position: absolute; z-index: -1; inset: -4.6rem calc(-1 * var(--pad)) -60vh; background: linear-gradient(to bottom, rgba(10, 20, 24, 0) 0, rgba(10, 20, 24, .56) 4.4rem, rgba(10, 20, 24, .74) 9rem, rgba(10, 20, 24, .8) 100%); }
+  .way__at { position: absolute; z-index: 3; right: var(--pad); bottom: calc(var(--low) + 5px); display: block; font-size: 16px; font-weight: 600; line-height: 1.4; color: #fff; }
+  .way.is-explore .way__at, .way.is-still .way__at { display: none; }
+  /* 버스: 제목 바로 아래에 떠나는 시각부터 */
+  .way__bus .svc { row-gap: 0; }
+  .way__bus .svc__side { display: contents; }
+  .way__bus .svc__side > h2 { order: -2; margin-bottom: 1.3rem; }
+  .way__bus .svc__side + div { order: -1; margin-bottom: 1.6rem; }
+  .way__bus .svc__side > p { margin-top: .5rem; }
   .way__caps { bottom: calc(var(--low) + var(--foot) + 52px + 1.2rem); }
   .way__cap p { line-height: 1.62; }
   .way__ctl { right: var(--pad); gap: 10px; }
@@ -79,11 +90,11 @@
   .way__nav button { min-height: 44px; padding-top: 0; }
   .way__nav button span, .way__nav [aria-current] span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .way__nav button i { top: 15px; } .way__line { top: 20px; }
-  .way__cred { left: var(--pad); right: auto; font-size: 12.5px; }
+  .way__cred { left: var(--pad); right: auto; font-size: 12px; }
   .way__hint { bottom: calc(var(--low) + var(--foot) + 52px + 14px); }
 }
 @media (max-width: 820px) and (max-height: 720px) and (orientation: portrait) { .way__cap h1 { font-size: var(--t7); } .way__cap h2 { font-size: var(--t5); } .way__cap p { font-size: var(--t1); line-height: 1.55; margin-top: .55rem; } .way__cap p + p { margin-top: .25rem; } .way__cap .way__dist { margin-top: .5rem; font-size: var(--t2); } .way__caps { bottom: calc(var(--low) + var(--foot) + 52px + .8rem); } }
-@media (max-width: 400px) { .way__ctl .btn { font-size: var(--t1); } }
+@media (max-width: 400px) { .way__ctl .btn { font-size: min(var(--t1), 5vw); } .way__quick > * { padding: 0 .4rem; font-size: min(var(--t1), 4.6vw); } html.big .way__cap p { font-size: .9rem; } }
 @media (max-height: 520px) and (orientation: landscape) { .way { --foot: 16px; } .way__stage { min-height: 320px; } .way__cap h1 { font-size: var(--t7); } .way__cap h1 br { display: none; } .way__cap h2 { font-size: var(--t5); } .way__cap p { margin-top: .3rem; font-size: var(--t1); line-height: 1.5; } .way__caps { bottom: calc(var(--low) + var(--foot) + 48px + .8rem); width: min(26rem, 50vw); } .way__ctl .btn { min-height: 44px; } }
 @media (prefers-reduced-motion: reduce) { .way__cap, .way__cap.is-on { transition: none; transform: none; } }
 @media print { .js .way { height: auto; } .way__stage { height: 60vh; position: static; } .way__ctl, .way__nav, .way__stat, .way__hint { display: none; } }
