@@ -35,6 +35,10 @@
 .top0 { align-self: start; }
 .ch figure img { width: 100%; border-radius: 4px; }
 .ink img { border-radius: 0 !important; }
+/* 사람과 종을 같은 높이로 나란히 */
+.pair { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(12px, 1.6vw, 22px); align-items: start; }
+.pair figure:first-child img { aspect-ratio: 4 / 5; object-fit: cover; }
+.pair figure:last-child img { aspect-ratio: 7 / 5; object-fit: cover; object-position: 62% 50%; }
 
 /* 말씀: 이야기가 흐를수록 소리가 커진다 */
 .voice { font-family: var(--serif); letter-spacing: -.04em; line-height: 1.7; }
@@ -95,6 +99,8 @@
   .shero h1 .loud { font-size: clamp(2.7rem, 13.2vw, 4.6rem); }
   .ch__g, .gama, .dawn__in, .war .war__in { width: calc(100% - 2 * 26px); }
   .a5, .a6, .a7, .a8, .z4, .z5, .z6, .z7, .z8 { grid-column: 1 / -1; }
+  .pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .pair figure:last-child img { aspect-ratio: 4 / 5; }
   .ch__g > figure:first-child { order: 2; }
   .ch__g > figure.keep { order: 0; }
   .stone { min-width: 148px; padding: .8rem 2rem .9rem; font-size: 1.6rem; box-shadow: inset 0 -6px 0 rgba(20, 36, 44, .1), 0 0 0 7px var(--wall); }
