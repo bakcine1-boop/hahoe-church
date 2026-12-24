@@ -34,7 +34,7 @@ var TEXT = /*TEXT-BEGIN*/{
   },
   en: {
     steps: [
-      { id: 'bend', title: 'Where the river turns around', lines: ['The Nakdong River loops almost all the way around this village. Hahoe (河回) means “the river turns around.”', 'Hahoe Presbyterian Church stands on the southeast side, where the houses meet the rice fields.'] },
+      { id: 'bend', title: 'Where the river turns around', lines: ['The Nakdong River almost circles this village. Hahoe (河回) means “the river turns around.”', 'The church stands on the southeast side, beside the rice fields.'] },
       { id: 'road', title: 'Down Jeonseo-ro', lines: ['From Hahoe junction, follow Jeonseo-ro south toward the village.'], dist: 'About 2.1 km from the junction to the ticket office' },
       { id: 'park', title: 'Parking and the ticket office', lines: ['Leave your car in the Hahoe Village parking lot and walk to the ticket office.'], dist: 'About 400 m from the parking lot' },
       { id: 'shuttle', title: 'Shuttle bus to the village', lines: ['Past the ticket office, take the shuttle bus and get off in front of the Mask Dance Theater.', 'You can also walk in.'], dist: 'About 1.1 km from the ticket office to the shuttle stop' },
@@ -45,7 +45,7 @@ var TEXT = /*TEXT-BEGIN*/{
     nav: ['Overview', 'Junction', 'Parking', 'Shuttle bus', 'Village lanes', 'The church', 'Today'],
     labels: { church: 'Hahoe Church', village: 'Hahoe Village', buyong: 'Buyongdae Cliff', river: 'Nakdong River', hwasan: 'Mt. Hwasan', pine: 'Mansongjeong pine grove', fork: 'Hahoe junction', park: 'Parking lot', ticket: 'Ticket office', stop: 'Shuttle bus stop', d1: 'about 2.1 km', d2: 'about 1.1 km', d3: 'about 700 m' },
     ui: {
-      play: 'Follow the route', pause: 'Pause', replay: 'Start over', next: 'Next stop',
+      play: 'Show the way', pause: 'Pause', replay: 'Start over', next: 'Next stop',
       explore: 'Look around', exploreEnd: 'Finish looking around',
       hintMouse: 'Drag to turn. Hold Ctrl (⌘ on a Mac) and scroll to zoom. Click a place name to fly there.',
       hintTouch: 'Drag with one finger to turn, spread two fingers to zoom in. Tap a place name to fly there.',
@@ -690,7 +690,7 @@ function mount(el, opts) {
     var v3 = new T.Vector3(), boxes = [];
     function labels(p, force) {
       var n = LB.length, i, l, av = opts.avoid || [], topY = opts.labelTop || 4; boxes.length = 0; for (i = 0; i < av.length; i++) boxes.push(av[i]); for (i = 0; i < n; i++) { l = LB[i]; var s = !!ex; if (ex) s = l.k !== 'dist'; else for (var k = 0; k < l.p.length; k++) if (p >= l.p[k][0] && p <= l.p[k][1]) s = true; if (s) { v3.set(l.at[0], l.at[2] + (l.k === 'dist' ? 0 : 0), -l.at[1]); var d = v3.distanceTo(cam.position), dx = v3.x - cam.position.x, dy = v3.y - cam.position.y, dz = v3.z - cam.position.z; v3.project(cam); if (v3.z > 1 || v3.z < -1) s = false; else { l.x = (v3.x * .5 + .5) * W; l.y = (-v3.y * .5 + .5) * H; if (l.x < 8 || l.x > W - 8 || l.y < 30 || l.y > H - 4) s = false; else if (d > 60) for (var q = 1; q < 26 && s; q++) { var t = q / 27, gx = cam.position.x + dx * t, gz = cam.position.z + dz * t; if (G.at(gx, -gz) > cam.position.y + dy * t + 1.5) s = false; } if (ex && d > 4200) s = false; } l.d = d; } l.want = s; }
-      LB.slice().sort(function (a, b) { return a.pr - b.pr; }).forEach(function (l) { if (!l.want) return show(l, false); if (!l.w) { l.w = l.e.offsetWidth; l.h = l.e.offsetHeight; } var st = l.k === 'dist' ? 0 : l.k === 'church' ? 30 : 18, w = l.w, h = l.h, x = clamp(l.x, w / 2 + 6, W - w / 2 - 6), y = l.y - st - h, pad = l.on ? 2 : 8; if (y < topY || Math.abs(x - l.x) > w / 2 - 6) return show(l, false); var bx = [x - w / 2 - pad, y - pad, x + w / 2 + pad, l.y + (st ? 0 : 0) + pad]; for (var i = 0; i < boxes.length; i++) { var b = boxes[i]; if (bx[0] < b[2] && bx[2] > b[0] && bx[1] < b[3] && bx[3] > b[1]) return show(l, false); } boxes.push(bx); l.e.style.setProperty('--w3-stem', st + 'px'); l.e.firstChild.nextSibling.style.left = (l.x - x + w / 2) + 'px'; l.e.style.transform = 'translate3d(' + (Math.round((x - w / 2) * 10) / 10) + 'px,' + (Math.round(y * 10) / 10) + 'px,0)'; show(l, true); });
+      LB.slice().sort(function (a, b) { return a.pr - b.pr; }).forEach(function (l) { if (!l.want) return show(l, false); if (!l.w) { l.w = l.e.offsetWidth; l.h = l.e.offsetHeight; } var me = l.k === 'church', w = l.w, h = l.h, x = clamp(l.x, w / 2 + 6, W - w / 2 - 6), pad = l.on ? 2 : 8, S = l.k === 'dist' ? [0] : me ? [30, 52, 78, 108, 142] : [18], st = 0, y = 0, bx = null, hit = true; if (Math.abs(x - l.x) > w / 2 - 6) return show(l, false); if (me && l.st) S.unshift(l.st); for (var c = 0; c < S.length && hit; c++) { st = S[c]; y = l.y - st - h; if (y < topY) continue; bx = [x - w / 2 - pad, y - pad, x + w / 2 + pad, (me ? y + h : l.y) + pad]; hit = false; for (var i = 0; i < boxes.length; i++) { var b = boxes[i]; if (bx[0] < b[2] && bx[2] > b[0] && bx[1] < b[3] && bx[3] > b[1]) { hit = true; break; } } } if (hit) { l.st = 0; return show(l, false); } l.st = st; boxes.push(bx); l.e.style.setProperty('--w3-stem', st + 'px'); l.e.firstChild.nextSibling.style.left = (l.x - x + w / 2) + 'px'; l.e.style.transform = 'translate3d(' + (Math.round((x - w / 2) * 10) / 10) + 'px,' + (Math.round(y * 10) / 10) + 'px,0)'; show(l, true); });
     } function show(l, v) { if (l.on === v) return; l.on = v; l.e.classList.toggle('is-on', v); }
     var ftN = 0, ftS = 0, slow = 0, shadeOK = false;
     function frame(dt, tm, act) {
@@ -712,7 +712,7 @@ function mount(el, opts) {
 function page(sec) {
   if (sec._way) return sec._way;
   var U = TX.ui, html = document.documentElement, q = function (s) { return sec.querySelector(s); }, qa = function (s) { return [].slice.call(sec.querySelectorAll(s)); };
-  var stage = q('[data-stage]'), el = q('[data-w3]'), caps = qa('[data-cap]'), navs = qa('[data-go]'), bP = q('[data-play]'), bE = q('[data-explore]'), hint = q('[data-hint]'), stat = q('[data-status]'), bar = q('[data-bar]'), row = q('[data-ctl]'), nav = q('nav');
+  var stage = q('[data-stage]'), el = q('[data-w3]'), caps = qa('[data-cap]'), navs = qa('[data-go]'), bP = q('[data-play]'), bE = q('[data-explore]'), hint = q('[data-hint]'), stat = q('[data-status]'), bar = q('[data-bar]'), row = q('[data-ctl]'), nav = q('nav'), atN = q('[data-now]');
   var mq = function (s) { return window.matchMedia ? matchMedia(s) : { matches: false }; }, rm = mq('(prefers-reduced-motion: reduce)'), touch = mq('(pointer: coarse)').matches, ctl = null, lastY = -9, exY = 0, said = '', stepI = 0;
   var opts = { endVideo: BASE + 'video/way-end.mp4', endVideoM: BASE + 'video/way-end-m.mp4', endStill: BASE + 'img/way-end.webp', inset: [0, 0, 0, 0], avoid: [], labelTop: 8, onStep: onStep, onProgress: onProg, onReady: onReady }, ov = sec.getAttribute('data-way3d'); if (ov && ov.charAt(0) === '{') { ov = JSON.parse(ov); for (var k in ov) opts[k] = ov[k]; }
   html.style.scrollBehavior = 'auto';
@@ -720,15 +720,18 @@ function page(sec) {
   function toP(p) { var y = Math.round(y0() + p * range()); if (y === lastY) return; lastY = y; window.scrollTo(0, y); }
   function onScroll() { if (!ctl || ctl.moving) return; var y = window.pageYOffset; if (Math.abs(y - lastY) < 2) return; if (ctl.exploring) { if (Math.abs(y - exY) < window.innerHeight * .4) return; explore(false); } lastY = -9; ctl.progress(clamp((y - y0()) / range(), 0, 1)); }
   function stop(e) { if (!ctl || !ctl.moving) return; if (e.type === 'keydown' && !/^(Arrow|Page|Home|End| )/.test(e.key)) return; if (e.type === 'keydown' && e.key === ' ' && /^(BUTTON|A)$/.test(e.target.tagName)) return; ctl.pause(); lastY = -9; say(); }
-  function onStep(i) { stepI = i; sec.setAttribute('data-at', STEPS[i].id); caps.forEach(function (c) { c.classList.toggle('is-on', c.getAttribute('data-cap') === STEPS[i].id); }); navs.forEach(function (b, j) { if (j === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); b.classList.toggle('is-past', j < i); }); layout(); }
+  function onStep(i) { stepI = i; if (atN) atN.textContent = (i + 1) + '/' + STEPS.length + ' ' + TX.nav[i]; sec.setAttribute('data-at', STEPS[i].id); caps.forEach(function (c) { c.classList.toggle('is-on', c.getAttribute('data-cap') === STEPS[i].id); }); navs.forEach(function (b, j) { if (j === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); b.classList.toggle('is-past', j < i); }); layout(); }
   function onProg(p) { if (ctl && ctl.moving) toP(p); if (bar) { var i = 0; while (i < STEP_P.length - 2 && p >= STEP_P[i + 1]) i++; bar.style.transform = 'scaleX(' + clamp((i + clamp((p - STEP_P[i]) / (STEP_P[i + 1] - STEP_P[i]), 0, 1)) / (STEP_P.length - 1), 0, 1).toFixed(4) + ')'; } say(); }
   function onReady() { stat.textContent = ''; stat.hidden = true; sec.classList.add('is-ready'); if (el.classList.contains('w3-nogl')) { sec.classList.add('is-still'); stat.hidden = false; stat.textContent = U.nogl; onStep(0); } }
   function say() { if (!ctl) return; var end = ctl.p > .985, t = ctl.playing ? U.pause : end ? U.replay : rm.matches ? U.next : U.play; if (t === said) return; said = t; bP.lastElementChild.textContent = t; bP.classList.toggle('is-on', ctl.playing); }
   function rect(e) { var a = e.getBoundingClientRect(), b = stage.getBoundingClientRect(); return [a.left - b.left - 6, a.top - b.top - 6, a.right - b.left + 6, a.bottom - b.top + 6]; }
+  /* 상자가 아니라 글자가 실제로 놓인 자리 */
+  function ink(e) { var b = stage.getBoundingClientRect(), out = []; [].forEach.call(e.children, function (c) { var g = document.createRange(), l = 1e9, t = 1e9, R = -1e9, B = -1e9; g.selectNodeContents(c); [].forEach.call(g.getClientRects(), function (q) { if (q.width < 2) return; l = Math.min(l, q.left); t = Math.min(t, q.top); R = Math.max(R, q.right); B = Math.max(B, q.bottom); }); if (R > l) out.push([l - b.left - 8, t - b.top - 2, R - b.left + 8, B - b.top + 4]); }); return out; }
   function layout(now) {
     if (!ctl) return; var W = stage.clientWidth, H = stage.clientHeight, top = document.querySelector('.top'), hd = top ? top.offsetHeight : 0, wide = W / H > 1.15 && W > 880, on = !ctl.exploring; opts.labelTop = hd + 8;
-    opts.avoid = (on ? caps.filter(function (c) { return c.classList.contains('is-on'); }).map(rect) : [rect(hint)]).concat([rect(row)], on && nav ? [rect(nav)] : []);
-    ctl.inset(!on ? [0, hd, 0, 0] : wide ? [STEPS[stepI].id === 'church' ? Math.min(W * .43, 760) : Math.min(W * .24, 420), hd, 0, 0] : [0, hd, 0, H * .38], now === true);
+    var txt = []; if (on) caps.forEach(function (c) { if (c.classList.contains('is-on')) txt = ink(c); }); var low = H - Math.min.apply(null, txt.map(function (q) { return q[1]; }).concat(H * .62));
+    opts.avoid = (on ? txt : [rect(hint)]).concat([rect(row)], on && nav ? [rect(nav)] : []);
+    ctl.inset(!on ? [0, hd, 0, 0] : wide ? [STEPS[stepI].id === 'church' ? Math.min(W * .43, 760) : Math.min(W * .24, 420), hd, 0, 0] : [0, hd, 0, W < 620 ? Math.min(low, H * .66) : H * .38], now === true);   /* 휴대전화에서는 글 위에 남은 자리 한가운데에 마을이 오게 한다 */
   }
   function explore(on) { ctl.explore(on); exY = window.pageYOffset; sec.classList.toggle('is-explore', on); bE.textContent = on ? U.exploreEnd : U.explore; hint.hidden = !on; hint.textContent = touch ? U.hintTouch : U.hintMouse; layout(); say(); }
   bP.addEventListener('click', function () { if (ctl.playing) { ctl.pause(); say(); return; } if (rm.matches) { var n = ctl.p > .985 ? 0 : Math.min(stepI + 1, STEPS.length - 1); toP(STEP_P[n]); ctl.goTo(n); return; } ctl.play(); say(); });

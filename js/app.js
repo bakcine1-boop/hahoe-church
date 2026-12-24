@@ -103,8 +103,9 @@
         return '<li class="svc__row is-sp"><div class="svc__name">' + (EN ? x.w.en : x.w.name) + '</div><div class="svc__day">' + dateText(x.day) + '</div><div class="svc__time">' + clock(x.t) + '</div></li>';
       }).join('') + S.worship.map(function (w, i) {
         var c = timeFor(w, wm), t = clock(c);   /* 지금 철의 시간을 크게, 다른 철의 시간을 작게 */
-        if (w.winter) t += '<small>' + (c === w.winter ? (EN ? 'Winter time. ' + clock(w.time) + ' from spring' : '겨울철 시간. 봄부터는 ' + clock(w.time)) : (EN ? 'Winter ' : '겨울철은 ') + clock(w.winter)) + '</small>';
-        return '<li class="svc__row' + (i === b.i ? ' is-next' : '') + '"><div class="svc__name">' + (EN ? w.en : w.name) + (i === b.i ? '<span class="svc__tag">' + (EN ? 'Next' : '가장 가까운 예배') + '</span>' : '') + '</div><div class="svc__day">' + daysText(w) + '</div><div class="svc__time">' + t + '</div></li>';
+        if (w.winter) t += '<small>' + (c === w.winter ? (EN ? 'Winter time. ' + clock(w.time) + ' from spring' : '겨울철 시간입니다. 봄부터는 ' + clock(w.time) + '입니다.') : (EN ? 'Winter ' + clock(w.winter) : '겨울철은 ' + clock(w.winter) + '입니다.')) + '</small>';
+        var nt = el.getAttribute('data-worship') === 'note' && (EN ? w.noteEn : w.note);
+        return '<li class="svc__row' + (i === b.i ? ' is-next' : '') + '"><div class="svc__name">' + (EN ? w.en : w.name) + (i === b.i ? '<span class="svc__tag">' + (EN ? 'Next' : '가장 가까운 예배') + '</span>' : '') + '</div><div class="svc__day">' + daysText(w) + (nt ? '<span class="svc__note">' + nt + '</span>' : '') + '</div><div class="svc__time">' + t + '</div></li>';
       }).join('');
     });
   }
@@ -132,7 +133,7 @@
   var hv = $('[data-hero]');
   if (hv) {
     var pb = $('[data-hero-pause]');
-    var label = function () { if (pb) pb.textContent = hv.paused ? (EN ? 'Play background' : '배경 재생') : (EN ? 'Pause background' : '배경 멈춤'); };
+    var label = function () { if (!pb) return; var t = hv.paused ? (EN ? 'Play background' : '배경 재생') : (EN ? 'Pause background' : '배경 멈춤'); pb.innerHTML = '<i></i><span>' + t + '</span>'; pb.setAttribute('aria-label', t); pb.classList.toggle('is-off', hv.paused); };
     var tall = window.innerHeight > window.innerWidth, save = navigator.connection && navigator.connection.saveData;
     if (tall) hv.poster = hv.getAttribute('data-poster-m');
     if (!calm && !save) { hv.src = hv.getAttribute(tall ? 'data-m' : 'data-w'); var p = hv.play(); if (p && p.catch) p.catch(label); }
@@ -187,28 +188,33 @@
       feed(v, box.getAttribute('data-hls'), box.getAttribute('data-film'), function () { return want == null ? -1 : want; });
       return v;
     }
+    function bring() {   /* 조절 단추와 자막까지 한눈에 보이는 자리로 옮긴다 */
+      var r = box.getBoundingClientRect(), hd = top ? top.offsetHeight : 0, room = root.classList.contains('cap-on') ? 130 : 0, H = window.innerHeight;
+      if (r.top >= hd && r.bottom + room <= H) return;
+      window.scrollTo({ top: window.pageYOffset + r.top - Math.max(hd + 10, (H + hd - r.height - room) / 2), behavior: calm ? 'auto' : 'smooth' });
+    }
     function go(t) {
-      if (t != null) want = t; make();
+      if (t != null) want = t; make(); setTimeout(bring, 40);
       var f = function () { if (want != null) { v.currentTime = want; want = null; } var p = v.play(); if (p && p.catch) p.catch(function () {}); };
       quiet(); if (v.readyState >= 1) f(); else { v.addEventListener('loadedmetadata', f, { once: true }); var q = v.play(); if (q && q.catch) q.catch(function () {}); }
       v.focus({ preventScroll: true });
     }
     if (btn) btn.addEventListener('click', function () { go(null); });
-    window.filmGo = function (t) { go(t); box.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' }); };
-    var h = /^#t=(\d+)$/.exec(location.hash); if (h) { box.scrollIntoView({ block: 'center' }); want = +h[1]; make(); v.addEventListener('loadedmetadata', function () { if (want != null) { v.currentTime = want; want = null; } }, { once: true }); }
+    window.filmGo = go;
+    var h = /^#t=(\d+)$/.exec(location.hash); if (h) { want = +h[1]; make(); setTimeout(bring, 60); v.addEventListener('loadedmetadata', function () { if (want != null) { v.currentTime = want; want = null; } }, { once: true }); }
   });
   $$('[data-t]').forEach(function (b) { b.addEventListener('click', function (e) { if (window.filmGo) { e.preventDefault(); window.filmGo(+b.getAttribute('data-t')); } }); });
 
   /* 말씀 듣기: 영상에서 그분의 말씀 대목만 창으로 보여 준다 */
   var says = $$('[data-say]');
   if (says.length && 'HTMLDialogElement' in window) {
-    var dg = D.createElement('dialog'), sv = null, seg = null, raf = 0;
+    var dg = D.createElement('dialog'), sv = null, seg = null, raf = 0, wish = false;   /* wish: 눌렀지만 아직 소리가 나지 않는 동안 */
     dg.className = 'say'; dg.setAttribute('aria-labelledby', 'say-n');
-    dg.innerHTML = '<div class="say__v"><img alt=""></div><div class="say__bar"><i></i></div><div class="say__t"><h2 id="say-n"></h2><p class="say__r"></p><p class="q say__q"></p><div class="btns"><button class="btn btn--river" type="button" data-again></button><button class="btn btn--line" type="button" data-on></button><button class="btn btn--line" type="button" data-close></button></div></div>';
+    dg.innerHTML = '<div class="say__s"><div class="say__v"><img alt=""></div><div class="say__bar"><i></i></div></div><div class="say__t"><h2 id="say-n"></h2><p class="say__r"></p><p class="q say__q"></p><button class="more" type="button" data-on></button></div><div class="say__b"><button class="btn btn--river" type="button" data-again autofocus></button><button class="btn btn--line" type="button" data-close></button></div>';
     D.body.appendChild(dg);
     var ag = $('[data-again]', dg), on = $('[data-on]', dg), bar = $('.say__bar i', dg);
-    on.textContent = EN ? 'Watch the whole film' : '이어서 전체 영상 보기'; $('[data-close]', dg).textContent = EN ? 'Close' : '닫기';
-    var word = function () { ag.textContent = !sv || !sv.paused ? (EN ? 'Pause' : '멈춤') : seg && sv.currentTime >= seg.b - .1 ? (EN ? 'Listen again' : '다시 듣기') : (EN ? 'Listen' : '듣기'); };
+    on.textContent = EN ? 'Watch the whole film from here' : '여기부터 전체 영상 보기'; $('[data-close]', dg).textContent = EN ? 'Close' : '닫기';
+    var word = function () { ag.textContent = wish ? (EN ? 'Loading' : '불러오는 중') : !sv || !sv.paused ? (EN ? 'Pause' : '멈춤') : seg && sv.currentTime >= seg.b - .1 ? (EN ? 'Listen again' : '다시 듣기') : (EN ? 'Listen' : '듣기'); };
     var tick = function () {
       cancelAnimationFrame(raf); if (!seg || !sv || sv.paused) return;
       var t = sv.currentTime;
@@ -217,29 +223,34 @@
       if (t >= seg.b && t < seg.b + 4) { sv.pause(); dg.classList.remove('on'); bar.style.transform = 'scaleX(1)'; word(); return; }
       raf = requestAnimationFrame(tick);
     };
-    var hear = function () {   /* 처음부터 듣기 */
-      var seek = function () { sv.currentTime = seg.a; };
-      if (sv.readyState >= 1) seek(); else sv.addEventListener('loadedmetadata', seek, { once: true });
-      var p = sv.play(); if (p && p.catch) p.catch(word);
+    /* 영상 자료가 붙기 전에 튼 것은 브라우저가 취소한다. 준비됐다는 신호가 올 때마다 다시 틀어, 한 번만 눌러도 들리게 한다 */
+    var start = function () {
+      if (!wish || !sv) return; var p = sv.play();
+      if (p && p.catch) p.catch(function (e) { if (e && e.name === 'NotAllowedError') { wish = false; word(); } });
     };
+    var hear = function () { wish = true; word(); if (sv.readyState >= 1) sv.currentTime = seg.a; start(); };   /* 처음부터 듣기 */
     var open = function (b) {
       quiet(); seg = { a: +b.getAttribute('data-a'), b: +b.getAttribute('data-b'), w: +b.getAttribute('data-e') }; seg.v = +(b.getAttribute('data-v') || seg.a); dg.classList.remove('on'); bar.style.transform = 'scaleX(0)';
       $('h2', dg).textContent = b.getAttribute('data-n'); $('.say__r', dg).textContent = b.getAttribute('data-r'); $('.say__q', dg).textContent = '\u201c' + b.getAttribute('data-q') + '\u201d';
       $('img', dg).src = BASE + 'img/people-' + b.getAttribute('data-say') + '.webp';
       if (!sv) {
         sv = D.createElement('video'); sv.playsInline = true; sv.preload = 'auto'; sv.setAttribute('aria-label', EN ? 'Interview from the Hahoe Church film' : '하회교회 이야기 영상 속 인터뷰'); $('.say__v', dg).appendChild(sv);   /* 말씀 전체가 옆에 글로 있으므로 자막 줄은 넣지 않는다 */
-        ['play', 'playing', 'pause'].forEach(function (e) { sv.addEventListener(e, function () { word(); tick(); }); });
+        sv.addEventListener('loadedmetadata', function () { if (wish) { sv.currentTime = seg.a; start(); } });
+        sv.addEventListener('canplay', function () { if (wish && sv.paused) start(); });
+        sv.addEventListener('playing', function () { wish = false; word(); tick(); });
+        ['play', 'pause'].forEach(function (e) { sv.addEventListener(e, function () { word(); tick(); }); });
+        sv.addEventListener('error', function () { wish = false; word(); });
         sv.addEventListener('timeupdate', tick); sv.addEventListener('click', function () { ag.click(); });
         feed(sv, 'video/hls/film.m3u8', 'video/film.mp4', function () { return seg.a; });
       }
-      dg.showModal(); hear(); word();
+      dg.showModal(); $('.say__t', dg).scrollTop = 0; hear();
     };
     says.forEach(function (b) { b.addEventListener('click', function () { open(b); }); });
-    ag.addEventListener('click', function () { if (!sv.paused) sv.pause(); else if (sv.currentTime >= seg.b - .1 || sv.currentTime < seg.a - 1.5) hear(); else sv.play(); });
+    ag.addEventListener('click', function () { if (wish) { wish = false; sv.pause(); word(); } else if (!sv.paused) sv.pause(); else if (sv.currentTime >= seg.b - .1 || sv.currentTime < seg.a - 1.5) hear(); else { wish = true; start(); } });
     on.addEventListener('click', function () { var t = Math.floor(seg.a); dg.close(); if (window.filmGo) window.filmGo(t); else location.href = 'video.html#t=' + t; });
     $('[data-close]', dg).addEventListener('click', function () { dg.close(); });
     dg.addEventListener('click', function (e) { if (e.target === dg) dg.close(); });
-    dg.addEventListener('close', function () { if (sv) sv.pause(); });
+    dg.addEventListener('close', function () { wish = false; if (sv) sv.pause(); });
   }
 
   /* 초가와 기와 견주기 */
