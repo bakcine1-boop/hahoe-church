@@ -2,7 +2,7 @@
 .way { --low: 0px; --foot: clamp(26px, 3.4vw, 48px); position: relative; background: #aebfc6; color: #fff; }
 @supports (height: 100svh) { .way { --low: calc(100lvh - 100svh); } }
 .way__stage { position: relative; height: 100vh; height: 100lvh; min-height: 560px; overflow: hidden; }
-.js .way:not(.is-still) { height: 720vh; }
+.js .way:not(.is-still) { height: 560vh; }
 .js .way:not(.is-still) .way__stage { position: sticky; top: 0; }
 .way__3d, .way__3d .w3-poster, .way__3d .w3-poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .way__shade { position: absolute; z-index: 1; inset: 0; pointer-events: none; transition: opacity .5s; background: radial-gradient(ellipse 62% 74% at 0 100%, rgba(10, 20, 24, .62) 0, rgba(10, 20, 24, .36) 48%, rgba(10, 20, 24, 0) 100%), linear-gradient(to top, rgba(10, 20, 24, .8) 0, rgba(10, 20, 24, .34) 17%, rgba(10, 20, 24, 0) 36%); }
@@ -11,25 +11,28 @@
 .way .w3-labels { z-index: 2; }
 .way.is-explore .way__shade { opacity: .55; }
 .way__caps, .way__ctl, .way__nav, .way__hint, .way__stat, .way__cred { z-index: 3; }
-.way__caps { position: absolute; left: var(--pad); bottom: calc(var(--low) + var(--foot) + 56px + 1.9rem); width: min(33rem, 100% - 2 * var(--pad)); }
+.way__caps { position: absolute; left: var(--side); bottom: calc(var(--low) + var(--foot) + 56px + 1.9rem); width: min(33rem, 100% - 2 * var(--pad)); }
 .way__cap { position: absolute; left: 0; right: 0; bottom: 0; text-shadow: 0 1px 24px rgba(10, 20, 24, .45); opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .25s, transform .25s, visibility 0s .25s; }
 .way__cap.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .5s .16s, transform .5s .16s cubic-bezier(.2, .7, .2, 1); }
 .way.is-explore .way__cap { opacity: 0; visibility: hidden; }
-.way__cap h1 { font-size: clamp(2.7rem, 6.4vw, 5.6rem); line-height: 1.16; letter-spacing: -.055em; }
-.way__cap h2 { font-size: clamp(1.9rem, 3.7vw, 3.1rem); }
+.way__cap h1 { font-size: var(--t8); line-height: 1.2; letter-spacing: var(--ls1); }
+.way__cap h2 { font-size: var(--t6); }
 .way__cap p { margin-top: .9rem; max-width: 30em; line-height: 1.7; }
 .way__cap p + p { margin-top: .35rem; }
-.way__cap .way__dist { margin-top: .9rem; font-weight: 600; font-size: 1.12rem; color: #f3cb5c; }
+.way__cap .way__dist { margin-top: .9rem; font-weight: 600; font-size: var(--t3); color: #f3cb5c; }
 .way__cap .way__links { display: flex; flex-wrap: wrap; gap: 0 1.6rem; margin-top: .5rem; }
 .way__cap .more { color: #fff; }
-.way__ctl { position: absolute; left: var(--pad); bottom: calc(var(--low) + var(--foot)); display: flex; gap: 12px; }
+.way__cap .way__quick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.1rem; max-width: none; }
+.way__quick > * { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .95rem; border-radius: 6px; background: rgba(10, 20, 24, .62); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .5); color: #fff; font-size: var(--t1); font-weight: 600; text-decoration: none; text-shadow: none; transition: background-color .2s, color .2s; }
+.way__quick > *:hover { background: #fff; color: var(--tile); }
+.way__ctl { position: absolute; left: var(--side); bottom: calc(var(--low) + var(--foot)); display: flex; gap: 12px; }
 .way__ctl [data-play] { min-width: 11.2em; gap: .7rem; }
 .way__ctl [data-play] i { flex: none; border-left: 12px solid currentColor; border-block: 7.5px solid transparent; }
 .way__ctl [data-play].is-on i { width: 12px; height: 14px; border: 0; background: linear-gradient(90deg, currentColor 4px, transparent 4px 8px, currentColor 8px); }
 .way.is-explore [data-play] { display: none; }
-.way__nav { position: absolute; right: var(--pad); bottom: calc(var(--low) + var(--foot) - 4px); width: min(50vw, 720px); }
+.way__nav { position: absolute; right: var(--side); bottom: calc(var(--low) + var(--foot) - 4px); width: min(50vw, 720px); }
 .way__nav ol { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); }
-.way__nav button { position: relative; width: 100%; min-height: 56px; padding-top: 26px; font-size: .88rem; font-weight: 600; line-height: 1.3; text-align: center; color: rgba(255, 255, 255, .86); text-shadow: 0 1px 10px rgba(10, 20, 24, .7); }
+.way__nav button { position: relative; width: 100%; min-height: 56px; padding-top: 26px; font-size: var(--t1); font-weight: 600; line-height: 1.3; text-align: center; color: rgba(255, 255, 255, .86); text-shadow: 0 1px 10px rgba(10, 20, 24, .7); }
 .way__nav button i { position: absolute; left: 50%; top: 6px; width: 13px; height: 13px; margin-left: -6.5px; border-radius: 50%; background: var(--tile); box-shadow: inset 0 0 0 2.5px #fff; transition: transform .25s, background-color .25s, box-shadow .25s; }
 .way__nav button.is-past i { background: var(--rice); box-shadow: inset 0 0 0 2.5px var(--rice); }
 .way__nav [aria-current] { color: #fff; }
@@ -38,44 +41,49 @@
 .way__line { position: absolute; left: calc(100% / 14); right: calc(100% / 14); top: 11px; height: 3px; background: rgba(255, 255, 255, .42); }
 .way__line i { display: block; height: 100%; background: var(--rice); transform: scaleX(0); transform-origin: 0 50%; }
 .way.is-explore .way__nav { opacity: 0; visibility: hidden; }
-.way__hint, .way__stat { position: absolute; font-size: .9rem; line-height: 1.55; font-weight: 600; background: rgba(10, 20, 24, .74); border-radius: 6px; padding: .6rem .95rem; }
-.way__hint { left: var(--pad); bottom: calc(var(--low) + var(--foot) + 56px + 14px); max-width: min(34em, 100% - 2 * var(--pad)); }
-.way__stat { right: var(--pad); top: calc(var(--head) + 14px); max-width: min(24em, 100% - 2 * var(--pad)); }
-.way__cred { position: absolute; right: var(--pad); bottom: calc(var(--low) + 7px); font-size: 11.5px; line-height: 1.4; color: rgba(255, 255, 255, .82); }
+.way__hint, .way__stat { position: absolute; font-size: var(--t1); line-height: 1.55; font-weight: 600; background: rgba(10, 20, 24, .74); border-radius: 6px; padding: .6rem .95rem; }
+.way__hint { left: var(--side); bottom: calc(var(--low) + var(--foot) + 56px + 14px); max-width: min(34em, 100% - 2 * var(--pad)); }
+.way__stat { right: var(--side); top: calc(var(--head) + 14px); max-width: min(24em, 100% - 2 * var(--pad)); }
+.way__cred { position: absolute; right: var(--side); bottom: calc(var(--low) + 7px); font-size: 13px; line-height: 1.4; color: rgba(255, 255, 255, .82); }
 .way__cred a { text-decoration: none; }
 .way__cred a:hover { text-decoration: underline; }
 .way.is-still .way__ctl, .way.is-still .way__nav, html:not(.js) .way__ctl, html:not(.js) .way__nav, html:not(.js) .way__stat { display: none; }
 .way.is-still .way__caps, html:not(.js) .way__caps { bottom: calc(var(--low) + var(--foot) + 12px); }
-.way__side address { margin-top: 1.1rem; font-style: normal; font-size: 1.12rem; line-height: 1.7; }
+.way__side address { margin-top: 1.1rem; font-style: normal; font-size: var(--t3); line-height: 1.7; }
 .way__side .btns { margin-top: 1.4rem; }
-.way__side .way__maps { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: .7rem; }
-.way__note { margin-top: 1.4rem; font-size: .92rem; line-height: 1.75; color: var(--ash); max-width: 42em; }
+.way__bus { padding-top: 0; }
+.way__bus .svc__time { max-width: 8.4em; }
+:is(.way__side, .way__bus) .way__maps { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: .7rem; }
+.way__note { margin-top: 1.4rem; font-size: var(--t1); line-height: 1.75; color: var(--ash); max-width: 42em; }
 .way__tips { background: #e9ebe6; }
 .way__tips dl { display: grid; gap: 1.9rem; }
-.way__tips dt { font-family: var(--serif); font-weight: 600; font-size: 1.3rem; letter-spacing: -.035em; line-height: 1.4; }
+.way__tips dt { font-family: var(--serif); font-weight: 600; font-size: var(--t4); letter-spacing: var(--ls2); line-height: 1.4; }
 .way__tips dd { margin-top: .4rem; max-width: 36em; }
-.way__src { padding-block: 26px; font-size: .8rem; line-height: 1.75; color: var(--ash); background: #e9ebe6; }
+.way__src { padding-block: 26px; font-size: var(--t1); line-height: 1.75; color: var(--ash); background: #e9ebe6; }
 .way__src li { display: inline; }
 .way__src li + li::before { content: ' · '; }
 @media (max-width: 1080px) { .way__nav { width: min(46vw, 520px); } .way__nav button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .way__nav [aria-current] span { position: static; width: auto; height: auto; clip-path: none; white-space: nowrap; display: block; margin-inline: -4em; } }
 @media (max-width: 820px) {
   .way { --foot: 74px; }
-  .js .way:not(.is-still) { height: 640vh; }
+  .js .way:not(.is-still) { height: 480vh; }
+  .way__cap .way__quick { display: grid; grid-template-columns: 1fr 1fr; }
+  .way__quick > * { justify-content: center; }
   .way__shade { background: linear-gradient(to top, rgba(10, 20, 24, .9) 0, rgba(10, 20, 24, .68) 26%, rgba(10, 20, 24, .4) 44%, rgba(10, 20, 24, 0) 60%); }
   .way__caps { bottom: calc(var(--low) + var(--foot) + 52px + 1.2rem); }
-  .way__cap p { font-size: 1rem; line-height: 1.62; }
+  .way__cap p { line-height: 1.62; }
   .way__ctl { right: var(--pad); gap: 10px; }
-  .way__ctl .btn { flex: 1; min-width: 0; min-height: 52px; padding-inline: .5rem; white-space: nowrap; font-size: .96rem; }
+  .way__ctl .btn { flex: 1; min-width: 0; min-height: 52px; padding-inline: .5rem; white-space: nowrap; }
   .way__ctl [data-play] { min-width: 0; gap: .5rem; }
   .way__ctl [data-play] i { border-left-width: 10px; border-block-width: 6.5px; }
   .way__nav { left: calc(var(--pad) - 14px); right: calc(var(--pad) - 14px); width: auto; bottom: calc(var(--low) + 22px); }
   .way__nav button { min-height: 44px; padding-top: 0; }
   .way__nav button span, .way__nav [aria-current] span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .way__nav button i { top: 15px; } .way__line { top: 20px; }
-  .way__cred { left: var(--pad); right: auto; font-size: 11px; }
-  .way__hint { bottom: calc(var(--low) + var(--foot) + 52px + 14px); font-size: .86rem; }
+  .way__cred { left: var(--pad); right: auto; font-size: 12.5px; }
+  .way__hint { bottom: calc(var(--low) + var(--foot) + 52px + 14px); }
 }
-@media (max-width: 820px) and (max-height: 720px) and (orientation: portrait) { .way__cap h1 { font-size: 2.3rem; } .way__cap h2 { font-size: 1.62rem; } .way__cap p { font-size: .92rem; line-height: 1.55; margin-top: .55rem; } .way__cap p + p { margin-top: .25rem; } .way__cap .way__dist { margin-top: .5rem; font-size: 1rem; } .way__caps { bottom: calc(var(--low) + var(--foot) + 52px + .8rem); } }
-@media (max-height: 520px) and (orientation: landscape) { .way { --foot: 16px; } .way__stage { min-height: 320px; } .way__cap h1 { font-size: 2.2rem; } .way__cap h1 br { display: none; } .way__cap h2 { font-size: 1.5rem; } .way__cap p { margin-top: .3rem; font-size: .92rem; line-height: 1.5; } .way__caps { bottom: calc(var(--low) + var(--foot) + 48px + .8rem); width: min(26rem, 50vw); } .way__ctl .btn { min-height: 44px; } }
+@media (max-width: 820px) and (max-height: 720px) and (orientation: portrait) { .way__cap h1 { font-size: var(--t7); } .way__cap h2 { font-size: var(--t5); } .way__cap p { font-size: var(--t1); line-height: 1.55; margin-top: .55rem; } .way__cap p + p { margin-top: .25rem; } .way__cap .way__dist { margin-top: .5rem; font-size: var(--t2); } .way__caps { bottom: calc(var(--low) + var(--foot) + 52px + .8rem); } }
+@media (max-width: 400px) { .way__ctl .btn { font-size: var(--t1); } }
+@media (max-height: 520px) and (orientation: landscape) { .way { --foot: 16px; } .way__stage { min-height: 320px; } .way__cap h1 { font-size: var(--t7); } .way__cap h1 br { display: none; } .way__cap h2 { font-size: var(--t5); } .way__cap p { margin-top: .3rem; font-size: var(--t1); line-height: 1.5; } .way__caps { bottom: calc(var(--low) + var(--foot) + 48px + .8rem); width: min(26rem, 50vw); } .way__ctl .btn { min-height: 44px; } }
 @media (prefers-reduced-motion: reduce) { .way__cap, .way__cap.is-on { transition: none; transform: none; } }
 @media print { .js .way { height: auto; } .way__stage { height: 60vh; position: static; } .way__ctl, .way__nav, .way__stat, .way__hint { display: none; } }
