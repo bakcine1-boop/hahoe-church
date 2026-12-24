@@ -1,4 +1,4 @@
-/* 하회 이야기: 강줄기와 가마
+/* 하회 이야기: 강줄기와 가마, 연도 줄, 옛 사진 앨범
    하회(河回)는 물이 돌아 나간다는 뜻이다. 이야기의 디딤돌 사이로 강이 좌우로 굽이쳐 흐르고, 읽는 만큼 물이 차오른다. */
 (function () {
   'use strict';
@@ -44,4 +44,28 @@
   if ('ResizeObserver' in window) new ResizeObserver(function () { if (Math.abs(box.clientWidth - lastW) > 1 || Math.abs(box.scrollHeight - lastH) > 1) build(); }).observe(box);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
   window.addEventListener('load', build); build();
+
+  /* 연도 줄: 지금 읽는 해에 표시하고, 좁은 화면에서는 그 해가 보이게 줄을 민다 */
+  var bar = document.querySelector('.years'), links = bar ? Array.prototype.slice.call(bar.querySelectorAll('a')) : [], now = null;
+  var marks = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function year() {
+    var y = window.innerHeight * 0.42, k = -1; marks.forEach(function (m, i) { if (m && m.getBoundingClientRect().top < y) k = i; });
+    var a = links[k] || null; if (a === now) return; if (now) now.removeAttribute('aria-current'); now = a; if (!a) return;
+    a.setAttribute('aria-current', 'true'); var ol = bar.querySelector('ol'), li = a.parentNode; if (ol.scrollWidth > ol.clientWidth) ol.scrollTo({ left: li.offsetLeft - ol.offsetLeft - (ol.clientWidth - li.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' });
+  }
+  if (links.length) { window.addEventListener('scroll', function () { requestAnimationFrame(year); }, { passive: true }); year(); }
+
+  /* 옛 사진 앨범: 이전, 다음 단추와 지금 자리를 보여 주는 막대 */
+  Array.prototype.forEach.call(document.querySelectorAll('.album'), function (box) {
+    var row = box.querySelector('.album__in'), pics = Array.prototype.slice.call(row.children), nav = box.querySelectorAll('[data-album]'), fill = box.querySelector('.album__bar i');
+    function pad() { return parseFloat(getComputedStyle(row).paddingLeft) || 0; }
+    function at() { var x = row.scrollLeft + pad(), best = 0, d = 1e9; pics.forEach(function (p, i) { var q = Math.abs(p.offsetLeft - row.offsetLeft - x); if (q < d) { d = q; best = i; } }); return best; }
+    function show() {
+      var max = row.scrollWidth - row.clientWidth, seen = row.clientWidth / row.scrollWidth, p = max > 0 ? row.scrollLeft / max : 0;
+      fill.style.width = (seen * 100) + '%'; fill.style.marginLeft = ((1 - seen) * p * 100) + '%';
+      nav[0].disabled = row.scrollLeft < 4; nav[1].disabled = row.scrollLeft > max - 4;
+    }
+    Array.prototype.forEach.call(nav, function (b) { b.addEventListener('click', function () { var i = Math.max(0, Math.min(pics.length - 1, at() + +b.getAttribute('data-album'))); row.scrollTo({ left: pics[i].offsetLeft - row.offsetLeft - pad(), behavior: calm ? 'auto' : 'smooth' }); }); });
+    row.addEventListener('scroll', function () { requestAnimationFrame(show); }, { passive: true }); window.addEventListener('resize', show); window.addEventListener('load', show); show();
+  });
 })();

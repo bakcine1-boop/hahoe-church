@@ -26,12 +26,12 @@
   if (menu) {
     menu.addEventListener('click', function () { openMenu(!root.classList.contains('open')); });
     D.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root.classList.contains('open')) { openMenu(false); menu.focus(); } });
-    window.addEventListener('resize', function () { if (window.innerWidth > 860 && root.classList.contains('open')) openMenu(false); });
+    window.addEventListener('resize', function () { if (window.innerWidth > 1100 && root.classList.contains('open')) openMenu(false); });
   }
 
   /* 글자 크게 */
   $$('[data-fs]').forEach(function (b) {
-    function show() { var on = root.classList.contains('big'); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.textContent = EN ? (on ? 'Default text' : 'Larger text') : (on ? '글자 원래대로' : '글자 크게'); }
+    function show() { var on = root.classList.contains('big'); b.setAttribute('aria-pressed', on ? 'true' : 'false'); $('.fs__w', b).textContent = EN ? (on ? 'Default text' : 'Larger text') : (on ? '글자 원래대로' : '글자 크게'); $('.fs__n', b).textContent = EN ? (on ? 'A\u2212' : 'A+') : (on ? '원래대로' : '큰 글자'); }
     show();
     b.addEventListener('click', function () { root.classList.toggle('big'); store.set('hh-big', root.classList.contains('big') ? '1' : '0'); show(); window.dispatchEvent(new Event('resize')); });
   });
@@ -42,17 +42,17 @@
   function kst(ms) { return new Date(ms + 9 * 3600e3); }   /* UTC 함수로 읽으면 한국 시각 */
   function clock(t) {
     var p = t.split(':'), h = +p[0], m = +p[1];
-    if (EN) return (h % 12 || 12) + ':' + p[1] + (h < 12 ? ' a.m.' : ' p.m.');
+    if (EN) return (h % 12 || 12) + ':' + p[1] + (h < 12 ? '\u00a0a.m.' : '\u00a0p.m.');
     var k = h < 6 ? '새벽' : h < 12 ? '오전' : h < 18 ? '오후' : '저녁';
     return k + ' ' + (h % 12 || 12) + '시' + (m ? ' ' + m + '분' : '');
   }
   function timeFor(w, month) { return w.winter && (S.winterMonths || []).indexOf(month) >= 0 ? w.winter : w.time; }
-  function findNext(now) {
+  function findNext(now, only) {   /* only: 이 순서의 예배만 찾는다 */
     var n = kst(now), y = n.getUTCFullYear(), mo = n.getUTCMonth(), d = n.getUTCDate(), best = null;
     for (var i = 0; i < 8; i++) {
       var day = new Date(Date.UTC(y, mo, d + i));
       (S.worship || []).forEach(function (w, wi) {
-        if (w.days.indexOf(day.getUTCDay()) < 0) return;
+        if ((only != null && wi !== only) || w.days.indexOf(day.getUTCDay()) < 0) return;
         var t = timeFor(w, day.getUTCMonth() + 1), p = t.split(':');
         var at = Date.UTC(day.getUTCFullYear(), day.getUTCMonth(), day.getUTCDate(), +p[0], +p[1]) - 9 * 3600e3;
         if (at > now && (!best || at < best.at)) best = { at: at, i: wi, w: w, t: t, day: day, ahead: i };
@@ -77,17 +77,34 @@
     if (w.days.length === 7) return EN ? 'Every day' : '매일';
     return w.days.map(function (x) { return EN ? DAY[x] : (x ? '매주 ' + DAY[x] : '매주 주일'); }).join(', ');
   }
+  /* 날짜가 정해진 특별 예배 가운데 아직 끝나지 않은 것, 가까운 순서 */
+  function specials(now, days) {
+    return (S.special || []).map(function (x) { var d = x.date.split('-'), p = x.time.split(':'); return { w: x, t: x.time, day: new Date(Date.UTC(+d[0], d[1] - 1, +d[2])), at: Date.UTC(+d[0], d[1] - 1, +d[2], +p[0], +p[1]) - 9 * 3600e3 }; }).filter(function (x) { return x.at > now - 3600e3 && x.at < now + days * 864e5; }).sort(function (a, b) { return a.at - b.at; });
+  }
+  function dateText(d) { return EN ? DAY[d.getUTCDay()] + ', ' + MON[d.getUTCMonth()] + ' ' + d.getUTCDate() : (d.getUTCMonth() + 1) + '월 ' + d.getUTCDate() + '일 ' + DAY[d.getUTCDay()]; }
   function paintWorship() {
     var now = Date.now(), b = findNext(now); if (!b) return;
+    /* 방문객이 가장 많이 찾는 주일예배(목록의 첫 예배)를 앞에 세우고, 그보다 먼저 있는 예배는 아래에 한 줄로 */
+    var m = findNext(now, 0), far = new Date().getTimezoneOffset() !== -540, sp = specials(now, 8)[0], wm = kst(now).getUTCMonth() + 1;
     $$('[data-next]').forEach(function (el) {
-      el.innerHTML = '<div class="next__k">' + (EN ? 'Next service' : '다음 예배') + '</div><div class="next__n">' + (EN ? b.w.en : b.w.name) + '</div><div class="next__t">' + when(b) + '</div><div class="next__d">' + left(b, now) + '</div>';
+      var md = (m.day.getUTCMonth() + 1) + '월 ' + m.day.getUTCDate() + '일', ed = MON[m.day.getUTCMonth()] + ' ' + m.day.getUTCDate();
+      var near = b.ahead === 0 ? (EN ? 'today' : '오늘') : b.ahead === 1 ? (EN ? 'tomorrow' : '내일') : (EN ? 'on ' + DAY[b.day.getUTCDay()] : DAY[b.day.getUTCDay()]);
+      var last = b.i === 0 ? left(b, now) : EN ? 'Before that: ' + b.w.en + ', ' + near + ' at ' + clock(b.t) : '그 전에는 ' + near + ' ' + clock(b.t) + ' ' + b.w.name;
+      if (sp && sp.at <= m.at) {   /* 이번 주에 특별 예배가 있으면 그것부터 */
+        el.classList.add('has-sp');
+        el.innerHTML = '<div class="next__k">' + (EN ? sp.w.en : sp.w.name) + '</div><div class="next__n">' + clock(sp.t) + '</div><div class="next__t">' + dateText(sp.day) + (EN && far ? ' (Korea time)' : '') + '</div><div class="next__d">' + (EN ? m.w.en + ': ' + dateText(m.day) + ', ' + clock(m.t) : m.w.name + '는 ' + dateText(m.day) + ' ' + clock(m.t)) + '</div>';
+        el.hidden = false; return;
+      }
+      el.innerHTML = '<div class="next__k">' + (EN ? m.w.en : m.w.name) + '</div><div class="next__n">' + (EN ? 'Sundays, ' : '주일 ') + clock(m.t) + '</div><div class="next__t">' + (m.ahead === 0 ? (EN ? 'Today, ' + ed : '오늘, ' + md) : EN ? 'Next: ' + ed : '돌아오는 주일은 ' + md) + (EN && far ? ' (Korea time)' : '') + '</div><div class="next__d">' + last + '</div>';
       el.hidden = false;
     });
     $$('[data-worship]').forEach(function (el) {
-      el.innerHTML = S.worship.map(function (w, i) {
-        var t = clock(w.time);
-        if (w.winter) t = EN ? clock(w.time) + '<small>Winter ' + clock(w.winter) + '</small>' : clock(w.time) + '<small>겨울철은 ' + clock(w.winter) + '</small>';
-        return '<li class="svc__row' + (i === b.i ? ' is-next' : '') + '"><div class="svc__name">' + (EN ? w.en : w.name) + (i === b.i ? '<span class="svc__tag">' + (EN ? 'Next' : '다음 예배') + '</span>' : '') + '</div><div class="svc__day">' + daysText(w) + '</div><div class="svc__time">' + t + '</div></li>';
+      el.innerHTML = specials(now, 45).map(function (x) {
+        return '<li class="svc__row is-sp"><div class="svc__name">' + (EN ? x.w.en : x.w.name) + '</div><div class="svc__day">' + dateText(x.day) + '</div><div class="svc__time">' + clock(x.t) + '</div></li>';
+      }).join('') + S.worship.map(function (w, i) {
+        var c = timeFor(w, wm), t = clock(c);   /* 지금 철의 시간을 크게, 다른 철의 시간을 작게 */
+        if (w.winter) t += '<small>' + (c === w.winter ? (EN ? 'Winter time. ' + clock(w.time) + ' from spring' : '겨울철 시간. 봄부터는 ' + clock(w.time)) : (EN ? 'Winter ' : '겨울철은 ') + clock(w.winter)) + '</small>';
+        return '<li class="svc__row' + (i === b.i ? ' is-next' : '') + '"><div class="svc__name">' + (EN ? w.en : w.name) + (i === b.i ? '<span class="svc__tag">' + (EN ? 'Next' : '가장 가까운 예배') + '</span>' : '') + '</div><div class="svc__day">' + daysText(w) + '</div><div class="svc__time">' + t + '</div></li>';
       }).join('');
     });
   }
@@ -115,7 +132,7 @@
   var hv = $('[data-hero]');
   if (hv) {
     var pb = $('[data-hero-pause]');
-    var label = function () { if (pb) pb.textContent = hv.paused ? (EN ? 'Play video' : '영상 재생') : (EN ? 'Pause video' : '영상 멈춤'); };
+    var label = function () { if (pb) pb.textContent = hv.paused ? (EN ? 'Play background' : '배경 재생') : (EN ? 'Pause background' : '배경 멈춤'); };
     var tall = window.innerHeight > window.innerWidth, save = navigator.connection && navigator.connection.saveData;
     if (tall) hv.poster = hv.getAttribute('data-poster-m');
     if (!calm && !save) { hv.src = hv.getAttribute(tall ? 'data-m' : 'data-w'); var p = hv.play(); if (p && p.catch) p.catch(label); }
@@ -127,30 +144,53 @@
 
   /* 하회교회 이야기 영상: 웹에서는 8초 조각(HLS)으로 이어 틀고, 폴더에서 바로 열면 mp4로 튼다 */
   function loadJs(u, ok, no) { var s = D.createElement('script'); s.src = u; s.onload = ok; s.onerror = no; D.head.appendChild(s); }
+  var LOCAL = location.protocol === 'file:', UA = navigator.userAgent, APPLE = /iP(hone|ad|od)/.test(UA) || (/Safari\//.test(UA) && !/Chrom|CriOS|Edg|Android|FxiOS/.test(UA));
+  /* 영상 자료를 잇는다. from: 시작할 자리(초) */
+  function feed(v, hls, mp4, from) {
+    var list = BASE + hls;
+    if (LOCAL) v.src = BASE + mp4;
+    else if (APPLE) v.src = list;
+    else loadJs(BASE + 'vendor/hls.light.min.js', function () {
+      if (!window.Hls || !window.Hls.isSupported()) { v.src = list; return; }
+      var h = new window.Hls({ maxBufferLength: 40, backBufferLength: 60, startPosition: from() });
+      h.on(window.Hls.Events.ERROR, function (e, d) { if (!d.fatal) return; if (d.type === 'networkError') setTimeout(function () { h.startLoad(); }, 1500); else if (d.type === 'mediaError') h.recoverMediaError(); else h.destroy(); });
+      h.loadSource(list); h.attachMedia(v);
+    }, function () { v.src = list; });
+  }
+  function subs(v, box) {
+    var tr = [['ko', '해설 자막', 'ko.vtt'], ['en', 'English', 'en.vtt']]; if (EN) tr.reverse(); if (LOCAL) return;
+    var small = function () { return window.innerWidth <= 860 || root.classList.contains('big'); };
+    /* 영상 속 자막은 휴대전화에서 너무 작다. 해설과 말씀을 모두 담은 자막을 영상 아래에 글로 보여 준다 */
+    if (!EN) tr.push(['ko', '전체 자막', 'ko-full.vtt']);
+    tr.forEach(function (x, i) { var t = D.createElement('track'); t.kind = 'subtitles'; t.srclang = x[0]; t.label = x[1]; t.src = BASE + 'video/' + x[2]; t.default = !i; v.appendChild(t); });
+    var cap = D.createElement('p'), full = false, T = v.textTracks, own = EN ? 0 : 2; cap.className = 'cap'; cap.lang = EN ? 'en' : 'ko'; box.parentNode.insertBefore(cap, box.nextSibling);
+    var paint = function () {
+      var c = T[own] && T[own].mode === 'hidden' && T[own].activeCues; cap.textContent = c && c.length ? [].map.call(c, function (q) { return q.text; }).join(' ').replace(/\s+/g, ' ') : '';
+    };
+    var lay = function () {
+      var below = small() && !full; cap.hidden = !below; root.classList.toggle('cap-on', below);
+      if (below) { T[own].mode = 'hidden'; if (own) T[0].mode = 'disabled'; } else if (T[own].mode === 'hidden') { T[own].mode = own ? 'disabled' : 'showing'; if (own) T[0].mode = 'showing'; }
+      paint();
+    };
+    T[own].addEventListener('cuechange', paint); window.addEventListener('resize', lay);
+    ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (e) { D.addEventListener(e, function () { full = !!(D.fullscreenElement || D.webkitFullscreenElement); lay(); }); });
+    v.addEventListener('webkitbeginfullscreen', function () { full = true; lay(); }); v.addEventListener('webkitendfullscreen', function () { full = false; lay(); });
+    setTimeout(lay, 0);
+  }
+  var quiet = function () { $$('video').forEach(function (x) { if (!x.muted && !x.paused) x.pause(); }); };   /* 두 영상이 함께 소리 내지 않게 */
   $$('[data-film]').forEach(function (box) {
-    var btn = $('.player__btn', box), v = null, want = null, local = location.protocol === 'file:';
-    var ua = navigator.userAgent, apple = /iP(hone|ad|od)/.test(ua) || (/Safari\//.test(ua) && !/Chrom|CriOS|Edg|Android|FxiOS/.test(ua));
+    var btn = $('.player__btn', box), v = null, want = null;
     function make() {
       if (v) return v;
       v = D.createElement('video'); v.controls = true; v.playsInline = true; v.preload = 'auto'; v.setAttribute('aria-label', EN ? 'The Hahoe Church film' : '하회교회 이야기 영상');
-      var tr = [['ko', '해설 자막'], ['en', 'English']]; if (EN) tr.reverse();
-      if (!local) tr.forEach(function (x, i) { var t = D.createElement('track'); t.kind = 'subtitles'; t.srclang = x[0]; t.label = x[1]; t.src = BASE + 'video/' + x[0] + '.vtt'; t.default = !i; v.appendChild(t); });
-      box.appendChild(v); box.classList.add('on');
-      var list = BASE + box.getAttribute('data-hls');
-      if (local) v.src = BASE + box.getAttribute('data-film');
-      else if (apple) v.src = list;
-      else loadJs(BASE + 'vendor/hls.light.min.js', function () {
-        if (!window.Hls || !window.Hls.isSupported()) { v.src = list; return; }
-        var h = new window.Hls({ maxBufferLength: 40, backBufferLength: 60, startPosition: want == null ? -1 : want });
-        h.on(window.Hls.Events.ERROR, function (e, d) { if (!d.fatal) return; if (d.type === 'networkError') setTimeout(function () { h.startLoad(); }, 1500); else if (d.type === 'mediaError') h.recoverMediaError(); else h.destroy(); });
-        h.loadSource(list); h.attachMedia(v);
-      }, function () { v.src = list; });
+      box.appendChild(v); box.classList.add('on'); subs(v, box);
+      feed(v, box.getAttribute('data-hls'), box.getAttribute('data-film'), function () { return want == null ? -1 : want; });
       return v;
     }
     function go(t) {
       if (t != null) want = t; make();
       var f = function () { if (want != null) { v.currentTime = want; want = null; } var p = v.play(); if (p && p.catch) p.catch(function () {}); };
-      if (v.readyState >= 1) f(); else { v.addEventListener('loadedmetadata', f, { once: true }); var q = v.play(); if (q && q.catch) q.catch(function () {}); }
+      quiet(); if (v.readyState >= 1) f(); else { v.addEventListener('loadedmetadata', f, { once: true }); var q = v.play(); if (q && q.catch) q.catch(function () {}); }
       v.focus({ preventScroll: true });
     }
     if (btn) btn.addEventListener('click', function () { go(null); });
@@ -158,6 +198,49 @@
     var h = /^#t=(\d+)$/.exec(location.hash); if (h) { box.scrollIntoView({ block: 'center' }); want = +h[1]; make(); v.addEventListener('loadedmetadata', function () { if (want != null) { v.currentTime = want; want = null; } }, { once: true }); }
   });
   $$('[data-t]').forEach(function (b) { b.addEventListener('click', function (e) { if (window.filmGo) { e.preventDefault(); window.filmGo(+b.getAttribute('data-t')); } }); });
+
+  /* 말씀 듣기: 영상에서 그분의 말씀 대목만 창으로 보여 준다 */
+  var says = $$('[data-say]');
+  if (says.length && 'HTMLDialogElement' in window) {
+    var dg = D.createElement('dialog'), sv = null, seg = null, raf = 0;
+    dg.className = 'say'; dg.setAttribute('aria-labelledby', 'say-n');
+    dg.innerHTML = '<div class="say__v"><img alt=""></div><div class="say__bar"><i></i></div><div class="say__t"><h2 id="say-n"></h2><p class="say__r"></p><p class="q say__q"></p><div class="btns"><button class="btn btn--river" type="button" data-again></button><button class="btn btn--line" type="button" data-on></button><button class="btn btn--line" type="button" data-close></button></div></div>';
+    D.body.appendChild(dg);
+    var ag = $('[data-again]', dg), on = $('[data-on]', dg), bar = $('.say__bar i', dg);
+    on.textContent = EN ? 'Watch the whole film' : '이어서 전체 영상 보기'; $('[data-close]', dg).textContent = EN ? 'Close' : '닫기';
+    var word = function () { ag.textContent = !sv || !sv.paused ? (EN ? 'Pause' : '멈춤') : seg && sv.currentTime >= seg.b - .1 ? (EN ? 'Listen again' : '다시 듣기') : (EN ? 'Listen' : '듣기'); };
+    var tick = function () {
+      cancelAnimationFrame(raf); if (!seg || !sv || sv.paused) return;
+      var t = sv.currentTime;
+      dg.classList.toggle('on', t >= seg.v && t < seg.w);
+      if (t >= seg.a - 1.5 && t < seg.b) { sv.volume = Math.max(0, Math.min(1, .5 + (t - seg.a) / .25, (seg.b - t) / .45)); bar.style.transform = 'scaleX(' + Math.max(0, Math.min(1, (t - seg.a) / (seg.b - seg.a))) + ')'; }
+      if (t >= seg.b && t < seg.b + 4) { sv.pause(); dg.classList.remove('on'); bar.style.transform = 'scaleX(1)'; word(); return; }
+      raf = requestAnimationFrame(tick);
+    };
+    var hear = function () {   /* 처음부터 듣기 */
+      var seek = function () { sv.currentTime = seg.a; };
+      if (sv.readyState >= 1) seek(); else sv.addEventListener('loadedmetadata', seek, { once: true });
+      var p = sv.play(); if (p && p.catch) p.catch(word);
+    };
+    var open = function (b) {
+      quiet(); seg = { a: +b.getAttribute('data-a'), b: +b.getAttribute('data-b'), w: +b.getAttribute('data-e') }; seg.v = +(b.getAttribute('data-v') || seg.a); dg.classList.remove('on'); bar.style.transform = 'scaleX(0)';
+      $('h2', dg).textContent = b.getAttribute('data-n'); $('.say__r', dg).textContent = b.getAttribute('data-r'); $('.say__q', dg).textContent = '\u201c' + b.getAttribute('data-q') + '\u201d';
+      $('img', dg).src = BASE + 'img/people-' + b.getAttribute('data-say') + '.webp';
+      if (!sv) {
+        sv = D.createElement('video'); sv.playsInline = true; sv.preload = 'auto'; sv.setAttribute('aria-label', EN ? 'Interview from the Hahoe Church film' : '하회교회 이야기 영상 속 인터뷰'); $('.say__v', dg).appendChild(sv);   /* 말씀 전체가 옆에 글로 있으므로 자막 줄은 넣지 않는다 */
+        ['play', 'playing', 'pause'].forEach(function (e) { sv.addEventListener(e, function () { word(); tick(); }); });
+        sv.addEventListener('timeupdate', tick); sv.addEventListener('click', function () { ag.click(); });
+        feed(sv, 'video/hls/film.m3u8', 'video/film.mp4', function () { return seg.a; });
+      }
+      dg.showModal(); hear(); word();
+    };
+    says.forEach(function (b) { b.addEventListener('click', function () { open(b); }); });
+    ag.addEventListener('click', function () { if (!sv.paused) sv.pause(); else if (sv.currentTime >= seg.b - .1 || sv.currentTime < seg.a - 1.5) hear(); else sv.play(); });
+    on.addEventListener('click', function () { var t = Math.floor(seg.a); dg.close(); if (window.filmGo) window.filmGo(t); else location.href = 'video.html#t=' + t; });
+    $('[data-close]', dg).addEventListener('click', function () { dg.close(); });
+    dg.addEventListener('click', function (e) { if (e.target === dg) dg.close(); });
+    dg.addEventListener('close', function () { if (sv) sv.pause(); });
+  }
 
   /* 초가와 기와 견주기 */
   $$('.cmp').forEach(function (c) {
@@ -215,6 +298,7 @@
   if (S.draft && $('.foot__in')) { var dn = D.createElement('p'); dn.className = 'foot__draft'; dn.textContent = /^en/.test(root.lang) ? 'This site is a draft awaiting the church\u2019s review. Service times and visitor details may change.' : '교회 확인을 앞둔 시안입니다. 예배 시간과 관람 안내는 바뀔 수 있습니다.'; $('.foot__in').insertBefore(dn, $('.foot__note')); }
   if (S.draft && store.get('hh-draft') !== null) {
     if (store.get('hh-draft') === '1') root.classList.add('draft');
+    loadJs(BASE + 'data/check.js', function () { $$('[data-ck]').forEach(function (c) { c.textContent = (window.CHECK || [])[+c.getAttribute('data-ck')] || '확인 필요'; }); });
     var bar = D.createElement('div'); bar.className = 'draftbar'; bar.innerHTML = '<button type="button" title="노란 표시는 교회 확인이 필요한 곳입니다"></button>';
     var say = function () { var on = root.classList.contains('draft'); $('button', bar).textContent = on ? '시안: 노란 표시 끄기' : '시안: 확인할 곳 보기'; };
     say(); $('button', bar).addEventListener('click', function () { root.classList.toggle('draft'); store.set('hh-draft', root.classList.contains('draft') ? '1' : '0'); say(); window.dispatchEvent(new Event('resize')); }); D.body.appendChild(bar);
