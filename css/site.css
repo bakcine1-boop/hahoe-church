@@ -98,6 +98,7 @@ figcaption { margin-top: .75rem; font-size: var(--t1); line-height: 1.6; color: 
 .fs, .menu { min-height: 44px; padding: 0 14px; border-radius: 6px; font-size: var(--t1); font-weight: 600; white-space: nowrap; box-shadow: inset 0 0 0 1.5px currentColor; }
 .menu { display: none; }
 .over .top:not(.solid) { background: transparent; color: #fff; box-shadow: none; }
+.over:not(.open) .top:not(.solid)::before { content: ''; position: absolute; z-index: -1; inset: 0 0 -44px; background: linear-gradient(to bottom, rgba(10, 20, 24, .5) 0, rgba(10, 20, 24, .34) 58%, rgba(10, 20, 24, 0) 100%); pointer-events: none; }
 .over .top:not(.solid) .brand img { filter: brightness(0) invert(1); }
 .over .top:not(.solid) .mark__rv { fill: #8fdbe0; }
 .over .top:not(.solid) .nav a::after { background: #fff; }
@@ -134,7 +135,7 @@ figcaption { margin-top: .75rem; font-size: var(--t1); line-height: 1.6; color: 
 .svc__side p { margin-top: 1.1rem; }
 .svc__side .more { margin-top: .9rem; }
 .svc__list { border-top: 2px solid var(--tile); }
-.svc__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.5rem; align-items: baseline; padding: 1.35rem 0 1.3rem; border-bottom: 1px solid var(--line); }
+.svc__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr; column-gap: 1.5rem; align-items: baseline; padding: 1.35rem 0 1.3rem; border-bottom: 1px solid var(--line); }
 .svc__name { font-family: var(--serif); font-weight: 600; font-size: var(--t4); letter-spacing: var(--ls4); line-height: 1.4; }
 .svc__day { grid-column: 1; color: var(--ash); font-size: var(--t2); line-height: 1.6; }
 .svc__note { display: block; margin-top: .15rem; }
@@ -151,7 +152,7 @@ figcaption { margin-top: .75rem; font-size: var(--t1); line-height: 1.6; color: 
 .hush__q { margin-top: 1.8rem; font-family: var(--serif); font-weight: 400; font-size: var(--t3); line-height: 1.95; letter-spacing: var(--ls3); max-width: min(23em, 38vw); }
 .hush cite, .q cite { display: block; margin-top: .9rem; font-style: normal; font-family: var(--sans); font-size: var(--t1); font-weight: 400; line-height: 1.6; color: var(--ash); letter-spacing: -.008em; }
 .hush .more { margin-top: 1.4rem; }
-.hush__cap { position: absolute; z-index: 1; right: var(--side); bottom: 1.1rem; padding: .1rem .7rem; border-radius: 4px; background: rgba(233, 235, 230, .88); font-size: var(--t1); color: var(--tile); }
+.hush__cap { position: absolute; z-index: 1; right: var(--side); bottom: 1.1rem; max-width: 23em; padding: .3rem .8rem; border-radius: 4px; background: rgba(233, 235, 230, .92); font-size: var(--t1); line-height: 1.55; color: var(--tile); text-wrap: balance; }
 
 /* 종 */
 .bell { position: relative; color: #fff; background: #14100c; overflow: hidden; }
@@ -182,10 +183,10 @@ figcaption { margin-top: .75rem; font-size: var(--t1); line-height: 1.6; color: 
 .cap { min-height: 5.1em; padding: .8rem 0 0; font-size: var(--t3); font-weight: 600; line-height: 1.6; color: #fff; text-align: center; text-wrap: balance; }
 
 /* 길: 글은 종탑 위 하늘에 */
-.road { position: relative; color: #fff; background: #2d4a68; }
-.road__bg { width: 100%; height: min(100vh, 900px); min-height: 640px; object-fit: cover; object-position: 60% 60%; }
-.road::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to left, rgba(12, 30, 50, .86) 0, rgba(12, 30, 50, .74) 30%, rgba(12, 30, 50, .4) 46%, rgba(12, 30, 50, 0) 66%); }
-.road__in { position: absolute; z-index: 2; inset: clamp(96px, 17vh, 168px) 0 auto; }
+.road { position: relative; display: flex; align-items: flex-start; min-height: max(640px, min(100vh, 900px)); color: #fff; background: #2d4a68; }
+.road__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 60%; }
+.road::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to left, rgba(12, 30, 50, .88) 0, rgba(12, 30, 50, .82) 20rem, rgba(12, 30, 50, .68) 35rem, rgba(12, 30, 50, .28) 43rem, rgba(12, 30, 50, 0) 54rem); }
+.road__in { position: relative; z-index: 2; width: 100%; padding: clamp(96px, 17vh, 168px) 0 clamp(64px, 11vh, 120px); }
 .road__txt { width: min(100%, 33rem); margin-left: auto; }
 .road h2 { font-size: var(--t7); letter-spacing: var(--ls1); }
 .road address { margin-top: 1rem; font-style: normal; font-size: var(--t3); }
@@ -245,6 +246,7 @@ html:not(.draft) .draftbar button { background: #fff; border-color: #c9cfca; col
 .cmp__l { position: absolute; bottom: 14px; padding: 5px 14px; border-radius: 5px; background: rgba(20, 36, 44, .82); color: #fff; font-size: var(--t1); font-weight: 600; pointer-events: none; }
 .cmp__l--a { left: 14px; }
 .cmp__l--b { right: 14px; }
+@media (max-width: 520px) { html:is(.big, [lang="en"]) .cmp__l--a { top: 14px; bottom: auto; } }
 
 /* 둘러보기 */
 .tour { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(28px, 3.4vw, 52px) clamp(14px, 1.8vw, 28px); }
@@ -327,7 +329,7 @@ html:not(.draft) .draftbar button { background: #fff; border-color: #c9cfca; col
 .faces__m { display: flex; flex-wrap: wrap; gap: 0 1.8rem; margin-top: 1.1rem; }
 
 /* 말씀 듣기 창 */
-.say { width: max(460px, min(760px, 94vw, 92.4vh)); max-width: none; max-height: 96vh; margin: auto; padding: 0; border: 0; border-radius: 10px; background: var(--wall); color: var(--tile); overflow: hidden; }
+.say { width: max(460px, min(760px, 94vw, 80vh)); max-width: none; max-height: 96vh; margin: auto; padding: 0; border: 0; border-radius: 10px; background: var(--wall); color: var(--tile); overflow: hidden; }
 .say[open] { display: flex; flex-direction: column; }
 .say__s { flex: none; display: flex; flex-direction: column; justify-content: center; background: #10191d; }
 .say::backdrop { background: rgba(10, 18, 22, .88); }
@@ -374,6 +376,8 @@ html:not(.draft) .draftbar button { background: #fff; border-color: #c9cfca; col
   .wit h3 { margin-top: 0; }
   .wit__go { left: 0; right: 0; bottom: 0; justify-content: center; padding: 0 .4rem; border-radius: 0; }
   .wit__q { font-size: var(--t2); line-height: 1.7; }
+  /* 큰 글자에서는 띠가 얼굴 사진을 가리지 않게 사진 아래로 */
+  html.big .wit__go { position: static; display: flex; background: var(--tile); }
 }
 
 /* 메뉴가 한 줄에 다 들어가지 않는 폭부터는 단추 하나로 접는다 */
@@ -436,16 +440,17 @@ html:not(.draft) .draftbar button { background: #fff; border-color: #c9cfca; col
   .hush__txt { padding-block: 84px 28px; }
   .hush__q { max-width: none; }
   .hush__pic { position: static; width: 100%; }
-  .hush__cap { position: static; padding: 0 var(--pad) 1.4rem; }
+  .hush__cap { position: static; max-width: none; padding: 0 var(--pad) 1.4rem; }
   .bell::before { background: linear-gradient(to top, rgba(14, 16, 17, .94) 0, rgba(14, 16, 17, .8) 46%, rgba(14, 16, 17, .06) 82%); }
   .bell__bg { object-position: 57% 40%; }
   .bell .wrap { justify-content: flex-end; min-height: max(760px, 100svh); padding-block: 0 64px; }
   .player__play i { width: 68px; height: 68px; }
   .film .cap { padding-inline: 0; }
   .film .wrap > .player { width: calc(100% + 2 * var(--pad)); margin-inline: calc(-1 * var(--pad)); border-radius: 0; }
-  .road__bg { object-position: 71% 50%; height: 92svh; min-height: 640px; }
-  .road::after { background: linear-gradient(to bottom, rgba(12, 30, 50, .84) 0, rgba(12, 30, 50, .7) 44%, rgba(12, 30, 50, .3) 62%, rgba(12, 30, 50, 0) 78%); }
-  .road__in { inset: 76px 0 auto; }
+  .road { min-height: max(640px, 92svh); }
+  .road__bg { object-position: 71% 50%; }
+  .road::after { content: none; }
+  .road__in { --p: clamp(190px, 34svh, 300px); padding: 76px 0 var(--p); background: linear-gradient(to bottom, rgba(12, 30, 50, .86) 0, rgba(12, 30, 50, .74) calc(100% - var(--p)), rgba(12, 30, 50, 0) calc(100% - var(--p) + 170px)); }
   .foot__in { grid-template-columns: minmax(0, 1fr); gap: 26px; padding-bottom: 96px; }
   .intro__pic img { height: 58vh; }
   .life__pic { position: static; }
@@ -469,7 +474,7 @@ html:not(.draft) .draftbar button { background: #fff; border-color: #c9cfca; col
   .top .mark { height: 38px; }
   .top .brand img { height: 24px; }
   .fs, .menu, .lang { padding-inline: 9px; }
-  .svc__row { grid-template-columns: minmax(0, 1fr); }
+  .svc__row { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
   .svc__time { grid-column: 1; grid-row: auto; text-align: left; margin-top: .3rem; }
   .svc__time small { max-width: none; margin-left: 0; }
 }
