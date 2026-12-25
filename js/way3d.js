@@ -10,7 +10,7 @@ var TEXT = /*TEXT-BEGIN*/{
     steps: [
       { id: 'bend', title: '물이 돌아 나가는 마을', lines: ['낙동강이 마을을 크게 감싸고 돌아 하회(河回)라 부릅니다.', '교회는 마을 동남쪽, 논과 맞닿은 자리에 있습니다.'] },
       { id: 'road', title: '전서로를 따라', lines: ['하회삼거리에서 전서로로 들어와 남쪽으로 내려옵니다.'], dist: '하회삼거리에서 매표소까지 약 2.1km' },
-      { id: 'park', title: '주차장과 매표소', lines: ['차는 하회마을 주차장에 세우고 매표소로 걸어갑니다.', '예배드리러 오시는 분은 관람료 없이 교회까지 차로 오실 수 있습니다.'], dist: '주차장에서 매표소까지 약 400m' },
+      { id: 'park', title: '주차장과 매표소', lines: ['관람하러 오시면 차는 하회마을 주차장에 세우고 매표소로 걸어갑니다.', '예배드리러 오시는 분은 관람료 없이 교회까지 차로 오실 수 있습니다.'], dist: '주차장에서 매표소까지 약 400m' },
       { id: 'shuttle', title: '셔틀버스로 마을까지', lines: ['매표소를 지나 셔틀버스를 타고 탈놀이 전수관 앞에서 내립니다.', '걸어서 들어갈 수도 있습니다.'], dist: '매표소에서 내리는 곳까지 약 1.1km' },
       { id: 'lane', title: '마을 안길을 걸어', lines: ['마을 입구에서 왼쪽, 남쪽으로 난 길을 따라 걸어옵니다.'], dist: '셔틀 내린 곳에서 교회까지 약 700m' },
       { id: 'church', title: '하회교회', lines: ['경북 안동시 풍천면 하회남촌길 47-11', '초가 종각과 벽돌로 쌓은 십자가 종탑이 보이면 다 오셨습니다.'] },
@@ -36,7 +36,7 @@ var TEXT = /*TEXT-BEGIN*/{
     steps: [
       { id: 'bend', title: 'Where the river turns around', lines: ['The Nakdong River almost circles this village. Hahoe (河回) means “the river turns around.”', 'The church stands on the southeast side, beside the rice fields.'] },
       { id: 'road', title: 'Down Jeonseo-ro', lines: ['From Hahoe junction, follow Jeonseo-ro south toward the village.'], dist: 'About 2.1 km from the junction to the ticket office' },
-      { id: 'park', title: 'Parking and the ticket office', lines: ['Leave your car in the Hahoe Village parking lot and walk to the ticket office.', 'Coming to worship? There is no fee, and you may drive on to the church.'], dist: 'About 400 m from the parking lot' },
+      { id: 'park', title: 'Parking and the ticket office', lines: ['Visiting the village? Leave your car in the Hahoe Village parking lot and walk to the ticket office.', 'Coming to worship? There is no fee, and you may drive on to the church.'], dist: 'About 400 m from the parking lot' },
       { id: 'shuttle', title: 'Shuttle bus to the village', lines: ['Past the ticket office, take the shuttle bus and get off in front of the Mask Dance Theater.', 'You can also walk in.'], dist: 'About 1.1 km from the ticket office to the shuttle stop' },
       { id: 'lane', title: 'On foot through the lanes', lines: ['At the village entrance, turn left and follow the lane south.'], dist: 'About 700 m from the shuttle stop to the church' },
       { id: 'church', title: 'Hahoe Church', lines: ['47-11 Hahoenamchon-gil, Pungcheon-myeon, Andong-si', 'When you see a thatched bell pavilion and a tall brick bell tower with a cross, you have arrived.'] },
