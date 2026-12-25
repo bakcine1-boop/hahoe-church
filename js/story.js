@@ -53,7 +53,11 @@
     var a = links[k] || null; if (a === now) return; if (now) now.removeAttribute('aria-current'); now = a; if (!a) return;
     a.setAttribute('aria-current', 'true'); var ol = bar.querySelector('ol'), li = a.parentNode; if (ol.scrollWidth > ol.clientWidth) ol.scrollTo({ left: li.offsetLeft - ol.offsetLeft - (ol.clientWidth - li.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' });
   }
-  if (links.length) { window.addEventListener('scroll', function () { requestAnimationFrame(year); }, { passive: true }); year(); }
+  if (links.length) {
+    window.addEventListener('scroll', function () { requestAnimationFrame(year); }, { passive: true }); year();
+    var line = bar.querySelector('ol'), more = function () { line.classList.toggle('is-more', line.scrollWidth - line.clientWidth - line.scrollLeft > 6); };
+    line.addEventListener('scroll', more, { passive: true }); if ('ResizeObserver' in window) { var ro = new ResizeObserver(more); ro.observe(line); ro.observe(links[links.length - 1]); } else window.addEventListener('resize', more); more();
+  }
 
   /* 옛 사진 앨범: 이전, 다음 단추와 지금 자리를 보여 주는 막대 */
   Array.prototype.forEach.call(document.querySelectorAll('.album'), function (box) {
