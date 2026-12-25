@@ -20,7 +20,7 @@ window.SITE = {
     { name: '수요예배',          en: 'Wednesday Service',            days: [3], time: '19:30', winter: '19:00',
       note: '하회마을에서 나가는 막차는 저녁 7시 10분입니다.', noteEn: 'The last bus leaves the village at 7:10 p.m.' },
     { name: '새벽기도회',        en: 'Daily Dawn Prayer',            days: [0, 1, 2, 3, 4, 5, 6], time: '05:00',
-      note: '첫 버스가 마을에 닿기 전입니다.', noteEn: 'This is before the first bus reaches the village.' }
+      note: '첫 버스보다 이른 시각입니다.', noteEn: 'This is before the first bus reaches the village.' }
   ],
 
   /* 특별 예배. 성탄절, 송구영신예배, 부활절처럼 날짜가 정해진 예배를 적으면 첫 화면과
