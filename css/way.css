@@ -70,8 +70,7 @@
 @media (max-width: 480px) {
   html.big .bt tr { display: grid; grid-template-columns: 1fr 1fr; column-gap: .8rem; padding: .75rem 0; border-top: 1px solid var(--line); }
   html.big .bt thead tr { padding-top: 0; border-top: 0; }
-  html.big .bt :is(td, th) { padding: 0; border: 0; } html.big .bt :is(td, th):last-child { grid-column: 1 / -1; margin-top: .15rem; }
-  html.big .bt th:last-child br { display: none; }
+  html.big .bt :is(td, th) { padding: 0; border: 0; } html.big .bt :is(td, th):last-child { grid-column: 2; margin-top: .1rem; }
 }
 @media (min-width: 861px) and (max-width: 1180px) {
   html.big .way__bus .svc { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
@@ -112,6 +111,8 @@ html[lang="en"] .way__bus .svc__time { max-width: 10.4em; white-space: normal; }
   .way__bus .svc__side > h2 { order: -2; margin-bottom: 1.3rem; }
   .way__bus .svc__side + div { order: -1; margin-bottom: 1.6rem; }
   .way__bus .svc__side > p { margin-top: .5rem; }
+  /* 접힌 시각표를 제목 바로 아래에: 모든 시각이 필요한 사람이 헤매지 않게 */
+  .way__bus .bt { order: -1; margin: 0; } .way__bus .bt[open] { padding-bottom: 2rem; } .bt summary { padding: 1rem 0; }
   .way__caps { bottom: calc(var(--low) + var(--foot) + 52px + 1.2rem); }
   .way__cap p { line-height: 1.62; }
   .way__ctl { right: var(--pad); gap: 10px; }
