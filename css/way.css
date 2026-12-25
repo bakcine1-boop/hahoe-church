@@ -57,10 +57,31 @@
 .way__bus { padding-top: 0; }
 .way__bus .svc__list { container-type: inline-size; }
 .way__bus .svc__time { max-width: 8.4em; text-wrap: balance; }
-.way__bus .svc__time small { max-width: 16.5em; margin: .1rem 0 .55rem auto; line-height: 1.5; }
-.way__bus .svc__time small:last-child { margin-bottom: 0; }
+.way__bus .svc__time small { max-width: 17em; margin: .1rem 0 0 auto; line-height: 1.5; color: var(--tile); }
+.svc__stop { display: block; text-wrap: wrap; margin: .05rem 0 .6rem; font: 600 var(--t2)/1.5 var(--sans); letter-spacing: -.01em; color: var(--tile); }
+.svc__stop:last-child { margin-bottom: 0; } .svc__stop + small { margin-top: -.55rem !important; }
+.bt { margin-top: 1.8rem; border-top: 2px solid var(--tile); }
+.bt summary { padding: .9rem 0; font-weight: 600; cursor: pointer; }
+.bt table { width: 100%; border-collapse: collapse; font-size: var(--t1); line-height: 1.5; font-variant-numeric: tabular-nums; }
+.bt th { padding: .3rem .7rem .6rem 0; text-align: left; vertical-align: bottom; font-weight: 600; word-break: keep-all; }
+.bt td { padding: .52rem .7rem .52rem 0; border-top: 1px solid var(--line); }
+.bt td:not(:last-child) { white-space: nowrap; } .bt :is(td, th):last-child { padding-right: 0; }
+.bt__n { margin-top: .9rem; font-size: var(--t1); line-height: 1.7; }
+@media (max-width: 480px) {
+  html.big .bt tr { display: grid; grid-template-columns: 1fr 1fr; column-gap: .8rem; padding: .75rem 0; border-top: 1px solid var(--line); }
+  html.big .bt thead tr { padding-top: 0; border-top: 0; }
+  html.big .bt :is(td, th) { padding: 0; border: 0; } html.big .bt :is(td, th):last-child { grid-column: 1 / -1; margin-top: .15rem; }
+  html.big .bt th:last-child br { display: none; }
+}
+@media (min-width: 861px) and (max-width: 1180px) {
+  html.big .way__bus .svc { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+  html.big .way__bus .svc__side { display: contents; }
+  html.big .way__bus .svc__side > h2 { order: -2; margin-bottom: 1.3rem; } html.big .way__bus .svc__side > h2 br { display: none; }
+  html.big .way__bus .svc__side + div { order: -1; margin-bottom: 1.6rem; }
+  html.big .way__bus .svc__side > p { margin-top: .5rem; }
+}
 /* 칸이 좁으면 시각을 제목 바로 아래로 옮겨, 설명이 가늘게 접히지 않게 한다 */
-@container (max-width: 27rem) { .way__bus .svc__row { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; } .way__bus .svc__time { grid-column: 1; grid-row: auto; max-width: none; margin-top: .25rem; text-align: left; } .way__bus .svc__time small { max-width: none; margin-left: 0; } .way__bus .svc__day { order: 1; margin-top: .35rem; } }
+@container (max-width: 27rem) { .way__bus .svc__row { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; } .way__bus .svc__time { grid-column: 1; grid-row: auto; max-width: none; margin-top: .5rem; text-align: left; } .way__bus .svc__time small { max-width: none; margin-left: 0; } }
 html[lang="en"] .way__bus .svc__time { max-width: 10.4em; white-space: normal; }
 :is(.way__side, .way__bus) .way__maps { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: .7rem; }
 .way__note { margin-top: 1.4rem; font-size: var(--t1); line-height: 1.75; color: var(--ash); max-width: 42em; }
