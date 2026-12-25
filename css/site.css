@@ -589,3 +589,12 @@ html[lang="en"] { --serif: 'Hahmlet', 'Noto Serif KR', Georgia, serif; --ls1: -.
 @media (min-width: 561px) { .wit__t:not(:has(.wit__r)) h3 { padding-bottom: calc(var(--t2) * 1.55); } }
 /* 예배 시간 목록이 너무 넓게 퍼지지 않게 */
 .svc__list { max-width: 760px; }
+/* '큰 소리로' 사진 설명을 사진 바로 아래, 사진 왼쪽 선에 맞춘다 */
+@media (min-width: 861px) {
+  .hush__cap, html.big .hush__cap { left: auto; right: var(--side); bottom: auto; top: calc(50% + min(46vw, 820px) * .34 + 12px); width: min(46vw, 820px); max-width: none; text-wrap: pretty; }
+}
+/* 확인 표시가 좁은 화면에서 옆으로 넘치지 않게 */
+.ck { white-space: normal; max-width: 100%; }
+/* 검토용 단추(?check로 연 사람에게만 보임): 모바일에서는 첫 화면 단추를 가리지 않게 머리글 아래 왼쪽에 */
+@media (max-width: 860px) { .draftbar { top: calc(var(--head) + 10px); bottom: auto; } .draftbar button { min-height: 34px; padding: 0 11px; font-size: 12px; } }
+@media (min-width: 1200px) { html.big .hush__cap { top: calc(50% + min(58vw, 1010px) * .34 + 12px); width: min(58vw, 1010px); } }
