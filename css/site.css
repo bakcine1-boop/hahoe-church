@@ -65,7 +65,7 @@ figcaption { margin-top: .75rem; font-size: var(--t1); line-height: 1.6; color: 
 .note { font-size: var(--t1); line-height: 1.7; color: var(--ash); }
 .lead { font-size: var(--t3); line-height: 1.85; max-width: 34em; }
 .nb { white-space: nowrap; }
-.tel { display: inline-block; padding-block: .3rem; font-weight: 600; color: var(--river-deep); white-space: nowrap; text-decoration-thickness: 1.5px; text-underline-offset: .32em; }
+.tel { padding-block: .5rem; font-weight: 600; color: var(--river-deep); white-space: nowrap; text-decoration-thickness: 1.5px; text-underline-offset: .32em; }
 .tel:hover { text-decoration-thickness: 3px; }
 
 /* 단추 */
@@ -152,7 +152,7 @@ figcaption { margin-top: .75rem; font-size: var(--t1); line-height: 1.6; color: 
 .hush__q { margin-top: 1.8rem; font-family: var(--serif); font-weight: 400; font-size: var(--t3); line-height: 1.95; letter-spacing: var(--ls3); max-width: min(23em, 38vw); }
 .hush cite, .q cite { display: block; margin-top: .9rem; font-style: normal; font-family: var(--sans); font-size: var(--t1); font-weight: 400; line-height: 1.6; color: var(--ash); letter-spacing: -.008em; }
 .hush .more { margin-top: 1.4rem; }
-.hush__cap { position: absolute; z-index: 1; right: var(--side); bottom: 1.1rem; max-width: 23em; padding: .3rem .8rem; border-radius: 4px; background: rgba(233, 235, 230, .92); font-size: var(--t1); line-height: 1.55; color: var(--tile); text-wrap: balance; }
+.hush__cap { position: absolute; z-index: 1; left: var(--side); bottom: 1.6rem; max-width: calc(34vw - var(--side)); font-size: var(--t1); line-height: 1.55; color: var(--ash); text-wrap: balance; }
 
 /* 종 */
 .bell { position: relative; color: #fff; background: #14100c; overflow: hidden; }
@@ -183,11 +183,12 @@ figcaption { margin-top: .75rem; font-size: var(--t1); line-height: 1.6; color: 
 .cap { min-height: 5.1em; padding: .8rem 0 0; font-size: var(--t3); font-weight: 600; line-height: 1.6; color: #fff; text-align: center; text-wrap: balance; }
 
 /* 길: 글은 종탑 위 하늘에 */
-.road { position: relative; display: flex; align-items: flex-start; min-height: max(640px, min(100vh, 900px)); color: #fff; background: #2d4a68; }
+.road { position: relative; overflow: hidden; display: flex; align-items: flex-start; min-height: max(640px, min(100vh, 900px)); color: #fff; background: #2d4a68; }
 .road__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 60%; }
-.road::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to left, rgba(12, 30, 50, .88) 0, rgba(12, 30, 50, .82) 20rem, rgba(12, 30, 50, .68) 35rem, rgba(12, 30, 50, .28) 43rem, rgba(12, 30, 50, 0) 54rem); }
+/* 그늘은 글 뒤에만 드리우고 글이 끝나면 걷힌다. 그 아래 종탑이 또렷이 보인다 */
+.road__txt::before { content: ''; position: absolute; z-index: -1; inset: -80vh -60vw -8.5rem -19rem; background: linear-gradient(to right, rgba(12, 30, 50, 0) 0, rgba(12, 30, 50, .3) 8rem, rgba(12, 30, 50, .68) 17.5rem, rgba(12, 30, 50, .8) 32rem, rgba(12, 30, 50, .84) 100%); -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 9.4rem), rgba(0, 0, 0, .5) calc(100% - 4.6rem), transparent 100%); mask-image: linear-gradient(to bottom, #000 calc(100% - 9.4rem), rgba(0, 0, 0, .5) calc(100% - 4.6rem), transparent 100%); }
 .road__in { position: relative; z-index: 2; width: 100%; padding: clamp(96px, 17vh, 168px) 0 clamp(64px, 11vh, 120px); }
-.road__txt { width: min(100%, 33rem); margin-left: auto; }
+.road__txt { position: relative; width: min(100%, 33rem); margin-left: auto; }
 .road h2 { font-size: var(--t7); letter-spacing: var(--ls1); }
 .road address { margin-top: 1rem; font-style: normal; font-size: var(--t3); }
 .road .btns { margin-top: 1.7rem; }
@@ -221,6 +222,9 @@ html:not(.draft) .draftbar button { background: #fff; border-color: #c9cfca; col
 
 /* 소개 */
 .intro { row-gap: 32px; align-items: end; }
+html.big .intro { align-items: start; }
+@media (min-width: 861px) and (max-width: 1100px) { html.big .faces b { font-size: .78rem; } }
+@media (min-width: 861px) { html.big .hush__txt { padding-bottom: 7.4rem; } html.big .hush__cap { bottom: 1.2rem; } }
 .intro__pic { margin-top: clamp(40px, 6vw, 84px); }
 .intro__pic img { width: 100%; height: min(78vh, 760px); object-fit: cover; }
 .motto { background: var(--river-deep); color: #fff; }
@@ -243,7 +247,7 @@ html:not(.draft) .draftbar button { background: #fff; border-color: #c9cfca; col
 .cmp__bar::after { content: ''; position: absolute; left: 50%; top: 50%; width: 58px; height: 58px; margin: -29px; border-radius: 50%; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='16' fill='none' stroke='%2314242c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2 2 8l6 6M22 2l6 6-6 6'/%3E%3C/svg%3E") center no-repeat; box-shadow: 0 4px 18px rgba(20, 36, 44, .3); }
 .cmp input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
 .cmp:has(input:focus-visible) { outline: 3px solid var(--rice); outline-offset: 3px; }
-.cmp__l { position: absolute; bottom: 14px; padding: 5px 14px; border-radius: 5px; background: rgba(20, 36, 44, .82); color: #fff; font-size: var(--t1); font-weight: 600; pointer-events: none; }
+.cmp__l { position: absolute; z-index: 1; bottom: 14px; padding: 5px 14px; border-radius: 5px; background: rgba(20, 36, 44, .82); color: #fff; font-size: var(--t1); font-weight: 600; pointer-events: none; }
 .cmp__l--a { left: 14px; }
 .cmp__l--b { right: 14px; }
 @media (max-width: 520px) { html:is(.big, [lang="en"]) .cmp__l--a { top: 14px; bottom: auto; } }
@@ -343,11 +347,12 @@ html:not(.draft) .draftbar button { background: #fff; border-color: #c9cfca; col
 .say__t h2 { display: inline; font-size: var(--t4); }
 .say__r { display: inline; margin-left: .7rem; color: var(--ash); }
 .say__q { margin-top: .6rem; font-size: var(--t3); line-height: 1.75; }
-.say .more { margin-top: .5rem; text-align: left; }
+.say__t.is-cut { -webkit-mask-image: linear-gradient(to top, transparent 0, #000 2.6rem); mask-image: linear-gradient(to top, transparent 0, #000 2.6rem); }
+.say__b .more { grid-column: 1 / -1; justify-self: start; text-align: left; }
 /* 단추는 글이 길어도 늘 창 아래에 남는다 */
 .say__b { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: .9rem clamp(20px, 3vw, 36px) 1.3rem; }
 .say .btn { min-height: 52px; padding-inline: .8rem; }
-@media (min-width: 1200px) {
+@media (min-width: 900px) and (orientation: landscape), (min-width: 1200px) {
   .say { width: min(1280px, 94vw, calc((92vh - 40px) * 16 / 9 + 23rem)); }
   .say[open] { display: grid; grid-template-columns: minmax(0, 1fr) min(23rem, 34vw); grid-template-rows: minmax(0, 1fr) auto; }
   .say__s { grid-row: 1 / span 2; }
@@ -355,8 +360,9 @@ html:not(.draft) .draftbar button { background: #fff; border-color: #c9cfca; col
   .say__t { grid-column: 2; grid-row: 1; padding: 1.6rem 1.7rem .5rem; }
   .say__b { grid-column: 2; grid-row: 2; grid-template-columns: 1fr; padding: .9rem 1.7rem 1.6rem; }
   .say__t h2, .say__r { display: block; margin-left: 0; }
-  .say__q { margin: .9rem 0 1.2rem; }
+  .say__q { margin: .9rem 0 .6rem; }
 }
+@media (min-width: 900px) and (max-width: 1199px) and (orientation: landscape) { .say__t { padding: 1.4rem 1.3rem .4rem; } .say__b { grid-template-columns: 1fr 1fr; padding: .7rem 1.3rem 1.2rem; } html.big .say__q { font-size: var(--t2); line-height: 1.68; } }
 
 /* 버스 */
 .bus__b { font-weight: 600; }
@@ -449,7 +455,7 @@ html:not(.draft) .draftbar button { background: #fff; border-color: #c9cfca; col
   .film .wrap > .player { width: calc(100% + 2 * var(--pad)); margin-inline: calc(-1 * var(--pad)); border-radius: 0; }
   .road { min-height: max(640px, 92svh); }
   .road__bg { object-position: 71% 50%; }
-  .road::after { content: none; }
+  .road__txt::before { content: none; }
   .road__in { --p: clamp(190px, 34svh, 300px); padding: 76px 0 var(--p); background: linear-gradient(to bottom, rgba(12, 30, 50, .86) 0, rgba(12, 30, 50, .74) calc(100% - var(--p)), rgba(12, 30, 50, 0) calc(100% - var(--p) + 170px)); }
   .foot__in { grid-template-columns: minmax(0, 1fr); gap: 26px; padding-bottom: 96px; }
   .intro__pic img { height: 58vh; }
@@ -529,6 +535,7 @@ html[lang="en"] .refs li { grid-template-columns: 19rem minmax(0, 1fr); }
 @media (min-width: 861px) { html[lang="en"] .road__txt { width: min(100%, 29.5rem); } }
 @media (max-width: 860px) { .road .btns .btn { padding-inline: 1rem; } .road .btns { gap: 10px; } }
 @media (min-width: 1101px) and (max-width: 1220px) { .nav { gap: 16px; } html.big :is(.nav, .fs, .lang) { font-size: 17.5px; } }
+@media (max-width: 400px) { html[lang="en"]:not(.big) .wit__go .wl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 @media (max-width: 400px) { html[lang="en"] .facts div, html.big .facts div { grid-template-columns: minmax(0, 1fr); gap: .1rem; } }
 @media (max-width: 370px) { .top .brand img { height: 21px; } .top .mark { height: 34px; } .fs, .menu, .lang { padding-inline: 7px; font-size: 15px; } html.big :is(.fs, .lang, .menu) { font-size: 15.5px; } }
 @media (max-width: 335px) { .top .brand img, .brand__en { display: none; } }
