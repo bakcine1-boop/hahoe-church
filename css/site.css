@@ -305,7 +305,7 @@ html:not(.draft) .draftbar button { background: #fff; border-color: #c9cfca; col
 .wits { background: #e9ebe6; }
 .wit__h { row-gap: 1rem; align-items: end; }
 .wit { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(40px, 4.6vw, 68px) clamp(16px, 2vw, 28px); margin-top: clamp(32px, 4vw, 56px); align-items: start; }
-.wit__b { position: relative; display: block; width: 100%; overflow: hidden; border-radius: 6px; }
+.wit__b { position: relative; display: block; width: 100%; overflow: hidden; border-radius: 6px; background: #d9d3c8; }
 .wit__b img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
 .wit__b:hover img { transform: scale(1.025); }
 .wit__go { position: absolute; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; padding: 0 1rem; border-radius: 6px; background: rgba(20, 36, 44, .86); color: #fff; font-size: var(--t1); font-weight: 600; transition: background-color .2s, color .2s; }
