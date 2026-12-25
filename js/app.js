@@ -210,8 +210,10 @@
   if (says.length && 'HTMLDialogElement' in window) {
     var dg = D.createElement('dialog'), sv = null, seg = null, raf = 0, wish = false;   /* wish: 눌렀지만 아직 소리가 나지 않는 동안 */
     dg.className = 'say'; dg.setAttribute('aria-labelledby', 'say-n');
-    dg.innerHTML = '<div class="say__s"><div class="say__v"><img alt=""></div><div class="say__bar"><i></i></div></div><div class="say__t"><h2 id="say-n"></h2><p class="say__r"></p><p class="q say__q"></p><button class="more" type="button" data-on></button></div><div class="say__b"><button class="btn btn--river" type="button" data-again autofocus></button><button class="btn btn--line" type="button" data-close></button></div>';
+    dg.innerHTML = '<div class="say__s"><div class="say__v"><img alt=""></div><div class="say__bar"><i></i></div></div><div class="say__t"><h2 id="say-n"></h2><p class="say__r"></p><p class="q say__q"></p></div><div class="say__b"><button class="more" type="button" data-on></button><button class="btn btn--river" type="button" data-again autofocus></button><button class="btn btn--line" type="button" data-close></button></div>';
     D.body.appendChild(dg);
+    var tx = $('.say__t', dg), cut = function () { tx.classList.toggle('is-cut', tx.scrollHeight - tx.clientHeight - tx.scrollTop > 6); };   /* 아래에 글이 더 있으면 끝을 흐려 알린다 */
+    tx.addEventListener('scroll', cut, { passive: true }); window.addEventListener('resize', cut);
     var ag = $('[data-again]', dg), on = $('[data-on]', dg), bar = $('.say__bar i', dg);
     on.textContent = EN ? 'Watch the whole film from here' : '여기부터 전체 영상 보기'; $('[data-close]', dg).textContent = EN ? 'Close' : '닫기';
     var word = function () { ag.textContent = wish ? (EN ? 'Loading' : '불러오는 중') : !sv || !sv.paused ? (EN ? 'Pause' : '멈춤') : seg && sv.currentTime >= seg.b - .1 ? (EN ? 'Listen again' : '다시 듣기') : (EN ? 'Listen' : '듣기'); };
@@ -243,7 +245,7 @@
         sv.addEventListener('timeupdate', tick); sv.addEventListener('click', function () { ag.click(); });
         feed(sv, 'video/hls/film.m3u8', 'video/film.mp4', function () { return seg.a; });
       }
-      dg.showModal(); $('.say__t', dg).scrollTop = 0; hear();
+      dg.showModal(); tx.scrollTop = 0; cut(); hear();
     };
     says.forEach(function (b) { b.addEventListener('click', function () { open(b); }); });
     ag.addEventListener('click', function () { if (wish) { wish = false; sv.pause(); word(); } else if (!sv.paused) sv.pause(); else if (sv.currentTime >= seg.b - .1 || sv.currentTime < seg.a - 1.5) hear(); else { wish = true; start(); } });
