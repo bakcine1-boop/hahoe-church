@@ -289,6 +289,7 @@ html.big .intro { align-items: start; } html.big .intro h1 { font-size: min(var(
 .life { row-gap: 32px; align-items: start; }
 .life__pic { position: sticky; top: calc(var(--head) + 28px); }
 .life__pic img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 50%; border-radius: var(--r); }
+.life__pic.life__pic--sq img { aspect-ratio: 1; }
 .life li + li { margin-top: 2.4rem; }
 .life h2 { margin-bottom: 2.2rem; }
 .life h3 { font-size: var(--t4); margin-bottom: .45rem; }
