@@ -41,14 +41,14 @@ window.SITE = {
     {
       date: '2026년 10월 9일, 18일',
       title: '하회~ 가을에 물들다',
-      text: '쏘나레 앙상블과 하회교회가 함께 연 작은 음악회와 사진 전시회입니다. 예배당 통로에 의자를 더 놓고 함께 들었습니다.',
-      img: 'img/now-concert.webp',
-      alt: '하회교회 예배당에서 열린 가을 음악회. 객석 뒤에서 무대를 바라본 모습',
+      text: '쏘나레 앙상블과 하회교회가 함께 연 작은 음악회입니다. 9일에는 종탑 아래 마당에서 들었고, 18일에는 비가 와서 예배당으로 자리를 옮겼습니다. 100여 년 전 선교사가 남긴 안동과 하회마을 사진도 함께 전시했습니다.',
+      img: 'img/now-concert-yard.webp',
+      alt: '감나무가 선 교회 마당, 초가 정자 앞에서 노래하는 성악가들',
       en: {
         date: 'October 9 and 18, 2026',
-        title: 'Autumn concerts in the chapel',
-        text: 'We held two small concerts and a photo exhibition with the Sonare Ensemble, and set out extra chairs in the aisle so that everyone could listen.',
-        alt: 'An autumn concert in the Hahoe Church chapel, seen from the back row'
+        title: 'Autumn concerts at the church',
+        text: 'We held two small concerts with the Sonare Ensemble. The first was in the churchyard beneath the bell tower. On the 18th, rain moved us into the chapel. Photographs of Andong and Hahoe left by missionaries more than a century ago were on display as well.',
+        alt: 'Singers performing in the churchyard in front of a thatched pavilion, beside a persimmon tree'
       }
     },
     {
